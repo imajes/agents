@@ -20,7 +20,7 @@
       "name": "msgvault",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/msgvault"
+        "path": "./Projects/sys-related/msgvault-skills"
       },
       "policy": {
         "installation": "AVAILABLE",
