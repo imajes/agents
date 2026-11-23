@@ -8,7 +8,7 @@
       "name": "codex-deltas",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/codex-deltas"
+        "path": "./Projects/ai/codex-deltas"
       },
       "policy": {
         "installation": "AVAILABLE",

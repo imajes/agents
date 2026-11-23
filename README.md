@@ -70,7 +70,7 @@ initialize or prime Beads without silently changing established repositories.
 
 Local plugins and marketplace metadata.
 
-Right now this includes a local marketplace definition in `plugins/marketplace.json` and the `codex-deltas` plugin source under `plugins/codex-deltas/`. That plugin is a concrete example of the kind of work this repository is meant to support: packaging a real agent workflow into a reusable local plugin with skills, scripts, docs, and release surfaces.
+The personal marketplace is defined in `plugins/marketplace.json`. Plugins can start here and move into their own project when they need an independent development and release cycle. The marketplace entry for `codex-deltas` points to its checkout at `~/Projects/ai/codex-deltas`.
 
 ### `operating-contract/`
 
