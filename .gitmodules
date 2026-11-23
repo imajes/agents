@@ -1,3 +1,6 @@
+[submodule "plugins/1password-codex-plugin"]
+	path = plugins/1password-codex-plugin
+	url = git@github.com:1Password/1password-codex-plugin.git
 [submodule "plugins/codex-deltas"]
 	path = plugins/codex-deltas
 	url = git@github.com:imajes/codex-deltas-plugin.git
