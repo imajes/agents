@@ -32,7 +32,7 @@
       "name": "veracity",
       "source": {
         "source": "local",
-        "path": "./Projects/ai/veracity/veracity-legacy/.worktrees/veracity-alpha"
+        "path": "./Projects/ai/veracity/veracity-legacy/releases/veracity/0.1.0-alpha.1"
       },
       "policy": {
         "installation": "AVAILABLE",
