@@ -20,6 +20,12 @@ Some parts define how agents should behave. Some parts teach agents how to perfo
 
 The throughline is simple: if a pattern is useful enough to keep using with agents, it probably belongs here.
 
+## Checking the installation
+
+Run `just doctor` with Python 3.11 or later to check this checkout and its local Codex installation. For a focused check, run `just doctor submodules`, `just doctor links`, `just doctor marketplace` or `just doctor registrations`.
+
+The command reads the Git index, the local checkouts, and the configuration and plugin cache in `$CODEX_HOME` (default `~/.codex`). It runs offline. Pin reachability uses locally cached remote-tracking refs. An error produces exit status 1. A clean run or a run with warnings only returns 0.
+
 ## Repository Map
 
 ### `skills/`
