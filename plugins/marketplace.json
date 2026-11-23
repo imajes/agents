@@ -8,7 +8,7 @@
       "name": "codex-deltas",
       "source": {
         "source": "local",
-        "path": "./Projects/ai/codex-deltas"
+        "path": "./Projects/ai/codex-deltas/dist/codex-deltas/0.9.0"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -70,7 +70,7 @@ initialize or prime Beads without silently changing established repositories.
 
 Local plugins and marketplace metadata.
 
-The personal marketplace is defined in `plugins/marketplace.json`. Plugins can start here and move into their own project when they need an independent development and release cycle. The marketplace entry for `codex-deltas` points to its checkout at `~/Projects/ai/codex-deltas`.
+The personal marketplace is defined in `plugins/marketplace.json`. Plugins can start here and move into their own project when they need an independent development and release cycle. The `codex-deltas` entry pins a versioned package under `~/Projects/ai/codex-deltas/dist/codex-deltas/`. Run `just package` in the standalone checkout to build that release directory.
 
 ### `operating-contract/`
 
