@@ -167,18 +167,20 @@ def registrations(root, runtime, config):
             yield "WARN", f"broken Codex skill link: {link} -> {link.readlink()}"
 
     script = root / "hooks/workstream-bootstrap/workstream_bootstrap.py"
-    if not script.is_file():
-        return
     groups = list(config.get("hooks", {}).get("SessionStart", []))
     declaration = runtime / "hooks.json"
-    if declaration.is_file():
+    if declaration.is_symlink() and not declaration.is_file():
+        yield "WARN", f"broken Codex hooks link: {declaration} -> {declaration.readlink()}"
+    elif declaration.is_file():
         groups.extend(json.loads(declaration.read_text()).get("hooks", {}).get("SessionStart", []))
+    if script.is_file():
+        return
     for group in groups:
         for hook in group.get("hooks", []):
             for word in shlex.split(hook.get("command", "")):
                 if word.endswith(script.name) and Path(os.path.expandvars(word)).expanduser().resolve() == script:
+                    yield "WARN", f"workstream-bootstrap: SessionStart references missing script: {script}"
                     return
-    yield "WARN", "workstream-bootstrap: documented user SessionStart registration is absent"
 
 
 def main():

@@ -48,17 +48,11 @@ if `bd init` itself fails partway through, the diagnostic reports that state for
 
 ## Codex Registration
 
-The canonical declaration is [`codex-hooks.json`](./codex-hooks.json). This installation links it as:
+The user-wide hook is intentionally dormant. Its former registration is preserved at `~/.codex/archives/2026-11-09-inactive/hooks_maybe.json`.
 
-```text
-~/.codex/hooks.json -> ~/.agents/hooks/workstream-bootstrap/codex-hooks.json
-```
+To enable it again, link `~/.codex/hooks.json` to `~/.agents/hooks/workstream-bootstrap/codex-hooks.json`. If a user hooks file already exists, add the bootstrap’s `SessionStart` entry to it. Review the command in Codex’s `/hooks` menu before trusting it. [Canonical declaration](./codex-hooks.json)
 
-Codex loads the user hook for `startup`, `resume`, and `clear`. It does not run the generic installer after compaction. Once Beads exists, Beads’ project integration owns its compact and
-prompt-refresh lifecycle; the generic hook only guarantees a prime when no trusted local `SessionStart` hook will do so.
-
-Codex command hooks are trust-gated. The installed declaration’s exact canonical hash is stored under `hooks.state` in `~/.codex/config.toml` after the package and tests are verified. Changing the
-declaration correctly makes Codex request another trust review.
+Once enabled, the hook handles `startup`, `resume`, and `clear`. Beads’ project hooks handle compaction and prompt refresh.
 
 The JSON envelope is also Claude-style hook compatible. Another client can point its user-level `SessionStart` hook at the same command:
 

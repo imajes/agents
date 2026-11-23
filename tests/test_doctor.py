@@ -104,8 +104,14 @@ class DoctorTests(unittest.TestCase):
         skills = self.runtime / "skills"
         skills.mkdir()
         (skills / "old").symlink_to(missing.parent)
-        self.assertIn("0 error(s), 3 warning(s)", self.doctor("registrations", 0))
-        (self.runtime / "hooks.json").write_text(json.dumps({"hooks": {"SessionStart": [
+        self.assertIn("0 error(s), 2 warning(s)", self.doctor("registrations", 0))
+        declaration = self.runtime / "hooks.json"
+        declaration.write_text(json.dumps({"hooks": {"SessionStart": [
             {"hooks": [{"type": "command", "command": f'python3 "{script}" session-start'}]}
         ]}}))
         self.assertIn("0 error(s), 2 warning(s)", self.doctor("registrations", 0))
+        script.unlink()
+        self.assertIn("SessionStart references missing script", self.doctor("registrations", 0))
+        declaration.unlink()
+        declaration.symlink_to("missing-hooks.json")
+        self.assertIn("broken Codex hooks link", self.doctor("registrations", 0))
