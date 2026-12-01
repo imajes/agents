@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test · Finalize"
+  short_description: "Deliver a faithful conclusion with bounded uncertainty"
+  default_prompt: "Use $stress-finalize to finalize the stress test as a concise response."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test · Steer"
+  short_description: "Revisit a layer, challenge a premise, or park an issue"
+  default_prompt: "Use $stress-steer to move deeper and challenge that premise."
+policy:
+  allow_implicit_invocation: false

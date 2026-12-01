@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stress-test",
+  "version": "0.2.0",
+  "description": "Adaptive-depth dialectic for inspectable, collaborative argument and decision development.",
+  "author": {
+    "name": "@imajes"
+  },
+  "keywords": [
+    "reasoning",
+    "argumentation",
+    "critical-thinking",
+    "dialectic",
+    "checkpoint"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Stress Test · Adaptive-depth dialectic",
+        "shortDescription": "Pressure-test and develop arguments together.",
+        "longDescription": "A collaborative reasoning method with inspectable assumptions, dependency-aware argument revision, and portable discussion snapshots. Start, inspect, steer, freeze, resume, finalize, or get help; no external service is required.",
+        "developerName": "@imajes",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Stress test this with me.",
+          "Show the current reasoning state.",
+          "Freeze this discussion for later."
+        ]
+      }
+    }
+  }
+}

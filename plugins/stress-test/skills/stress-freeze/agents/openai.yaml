@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test · Freeze"
+  short_description: "Snapshot the discussion and pause with a recovery point"
+  default_prompt: "Use $stress-freeze to freeze this discussion for later."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test · Inspect"
+  short_description: "Inspect position, premises, and transition history"
+  default_prompt: "Use $stress-inspect to show the stress-test status."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test · Resume"
+  short_description: "Restore a verified snapshot and pick up the discussion"
+  default_prompt: "Use $stress-resume to resume this attached stress-test snapshot."
+policy:
+  allow_implicit_invocation: false

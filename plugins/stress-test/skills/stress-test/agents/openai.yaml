@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stress Test"
+  short_description: "Start and develop an adaptive-depth argument"
+  default_prompt: "Use $stress-test to stress test this with me."
+policy:
+  allow_implicit_invocation: true

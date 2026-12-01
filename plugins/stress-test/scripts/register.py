@@ -3,6 +3,8 @@
 import argparse
 import datetime
 import json
+import hashlib
+import uuid
 import os
 from pathlib import Path
 import sys
@@ -119,6 +121,16 @@ def apply(state, batch):
             if old != key:
                 state["position"] = key
                 event(state, "position", old=old, new=key, reason=reason)
+        elif action == "context":
+            fields = {"subject", "scope", "audience", "deliverable", "constraints", "source_refs", "next_step"}
+            patch = op.get("fields")
+            require(isinstance(patch, dict) and bool(patch) and set(patch) <= fields,
+                    "invalid context field(s)")
+            require(all(isinstance(v, str) for v in patch.values()), "context values must be strings")
+            old = dict(state.setdefault("context", {}))
+            state["context"].update(patch)
+            if old != state["context"]:
+                event(state, "context", old=old, new=dict(state["context"]), reason=reason)
         elif action == "note":
             event(state, "note", reason=reason)
         elif action == "focus":
@@ -169,7 +181,8 @@ def summary(state):
                 ("text", "kind", "owner", "status", "priority", "reason", "layer")}}
     focus = state["focus"]
     transitions = [e for e in state["events"] if e["op"] == "move"]
-    return {"goal": state["goal"], "layer": state["layer"],
+    return {"goal": state["goal"], "session_id": state.get("session_id"),
+            "context": state.get("context", {}), "layer": state["layer"],
             "position": brief(state["position"]),
             "focus": {**focus, "node": brief(focus["id"])},
             "readiness": readiness(state),
@@ -181,7 +194,7 @@ def summary(state):
             "last_event": state["events"][-1] if state["events"] else None}
 
 
-def save(path, state):
+def save(path, state, exclusive=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp = tempfile.mkstemp(prefix=".register-", dir=path.parent)
     try:
@@ -190,10 +203,84 @@ def save(path, state):
             f.write("\n")
             f.flush()
             os.fsync(f.fileno())
-        os.replace(temp, path)
+        if exclusive:
+            # Link the fully written temp file atomically; never replace a snapshot or resume target.
+            os.link(temp, path)
+        else:
+            os.replace(temp, path)
     finally:
         if os.path.exists(temp):
             os.unlink(temp)
+
+
+def validate_state(state):
+    require(isinstance(state, dict) and state.get("schema") == 1, "unsupported state schema")
+    require(nonempty(state.get("goal")) and state.get("layer") in LAYERS, "invalid goal or layer")
+    nodes = state.get("nodes")
+    require(isinstance(nodes, dict), "missing nodes")
+    require(all(nonempty(k) and isinstance(v, dict) for k, v in nodes.items()), "invalid nodes")
+    validate_nodes(nodes)
+    p = state.get("position")
+    require(p is None or (p in nodes and nodes[p]["kind"] == "position"), "invalid position")
+    focus = state.get("focus")
+    require(isinstance(focus, dict) and (focus.get("id") is None or focus["id"] in nodes)
+            and focus.get("next_by") in ("user", "assistant", "either", "none")
+            and nonempty(focus.get("reason")), "invalid focus")
+    events = state.get("events")
+    require(isinstance(events, list) and len(events) > 0
+            and all(isinstance(e, dict) and e.get("seq") == i and nonempty(e.get("at"))
+                    and nonempty(e.get("op")) and nonempty(e.get("reason"))
+                    for i, e in enumerate(events, 1)), "invalid event sequence")
+    context = state.get("context", {})
+    require(isinstance(context, dict) and all(isinstance(v, str) for v in context.values()),
+            "invalid context")
+    return state
+
+
+def read_state(path):
+    return validate_state(json.loads(path.read_text(encoding="utf-8")))
+
+
+def digest(payload):
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def snapshot(state, destination):
+    validate_state(state)
+    payload = {"format": "stress-test-snapshot", "version": 1, "created_at": stamp(),
+               "snapshot_id": str(uuid.uuid4()), "state": state}
+    envelope = {**payload, "sha256": digest(payload)}
+    save(destination, envelope, exclusive=True)
+    verified = read_snapshot(destination)
+    require(verified["snapshot_id"] == payload["snapshot_id"], "snapshot read-back mismatch")
+    return {"snapshot": str(destination.resolve()), "snapshot_id": payload["snapshot_id"],
+            "sha256": envelope["sha256"], "verified": True, "state": summary(state)}
+
+
+def read_snapshot(path):
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    require(isinstance(raw, dict) and raw.get("format") == "stress-test-snapshot"
+            and raw.get("version") == 1, "unsupported snapshot format")
+    payload = {k: v for k, v in raw.items() if k != "sha256"}
+    require(raw.get("sha256") == digest(payload), "snapshot checksum mismatch")
+    require(nonempty(raw.get("snapshot_id")) and nonempty(raw.get("created_at")), "invalid snapshot metadata")
+    validate_state(raw.get("state"))
+    return raw
+
+
+def resume(source, destination):
+    frozen = read_snapshot(source)
+    state = frozen["state"]
+    previous = state.get("session_id")
+    state["session_id"] = str(uuid.uuid4())
+    event(state, "resume", snapshot_id=frozen["snapshot_id"], parent_session_id=previous,
+          reason="Resume from verified snapshot without altering the source")
+    save(destination, state, exclusive=True)
+    restored = read_state(destination)
+    require(restored == state, "resume read-back mismatch")
+    return {"session": str(destination.resolve()), "snapshot_id": frozen["snapshot_id"],
+            "verified": True, "state": summary(restored)}
 
 
 def main():
@@ -206,6 +293,11 @@ def main():
     batch = subs.add_parser("apply")
     batch.add_argument("batch")
     subs.add_parser("summary")
+    freeze = subs.add_parser("freeze", help="write a portable, immutable snapshot")
+    freeze.add_argument("destination", type=Path)
+    thaw = subs.add_parser("resume", help="restore a snapshot into a new active session")
+    thaw.add_argument("snapshot", type=Path)
+    verify = subs.add_parser("verify-snapshot", help="validate a snapshot without creating a session")
     show = subs.add_parser("show")
     show.add_argument("id", nargs="?")
     subs.add_parser("ready")
@@ -219,21 +311,30 @@ def main():
         if args.command == "init":
             require(not path.exists(), "session already exists")
             require(nonempty(args.goal), "goal is empty")
-            state = {"schema": 1, "goal": args.goal, "layer": args.layer, "position": None,
+            state = {"schema": 1, "session_id": str(uuid.uuid4()), "context": {}, "goal": args.goal, "layer": args.layer, "position": None,
                      "focus": {"id": None, "next_by": "either", "reason": "Initial inquiry"},
                      "nodes": {}, "events": []}
             event(state, "init", layer=args.layer, reason=args.goal)
-            save(path, state)
+            save(path, state, exclusive=True)
             result = summary(state)
+        elif args.command == "resume":
+            result = resume(args.snapshot, path)
+        elif args.command == "verify-snapshot":
+            frozen = read_snapshot(path)
+            result = {"snapshot_id": frozen["snapshot_id"], "verified": True,
+                      "sha256": frozen["sha256"], "state": summary(frozen["state"])}
         else:
-            state = json.loads(path.read_text(encoding="utf-8"))
-            require(state.get("schema") == 1, "unsupported state schema")
+            state = read_state(path)
             if args.command == "apply":
                 ops = json.load(sys.stdin) if args.batch == "-" else json.loads(
                     Path(args.batch).read_text(encoding="utf-8"))
                 apply(state, ops)
                 save(path, state)
                 result = summary(state)
+            elif args.command == "freeze":
+                require(path.resolve() != args.destination.resolve(), "snapshot cannot replace the active session")
+                event(state, "freeze", reason="Snapshot requested; preserve current focus and next step")
+                result = snapshot(state, args.destination)
             elif args.command == "summary":
                 result = summary(state)
             elif args.command == "show":
@@ -246,7 +347,7 @@ def main():
             else:
                 result = readiness(state)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (ValueError, KeyError, TypeError, OSError) as e:
+    except (ValueError, KeyError, TypeError, OSError, RecursionError) as e:
         print(f"register: {e}", file=sys.stderr)
         sys.exit(2)
 
