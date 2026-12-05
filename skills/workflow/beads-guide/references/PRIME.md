@@ -1,0 +1,3 @@
+Use Beads for project work. Follow the user-wide guide at `~/.agents/skills/workflow/beads-guide/SKILL.md`. Before handoff, update the issue, record verification and checkpoint the interaction log.
+
+Make regular, focused local commits as work progresses. Commit all changes belonging to the task before finishing and verify the working tree with `git status`. Each Git or Dolt push requires James’s explicit approval for the exact source revision, remote and destination ref. Any operation that rewrites or discards existing history requires his explicit approval for the exact operation and affected refs or commits.

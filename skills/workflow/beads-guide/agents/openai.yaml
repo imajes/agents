@@ -1,0 +1,4 @@
+interface:
+  display_name: "Beads Guide"
+  short_description: "Track project work in James’s shared Beads hierarchy"
+  default_prompt: "Use $beads-guide to record this work under its owning epic."

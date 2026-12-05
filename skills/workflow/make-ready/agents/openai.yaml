@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Ready"
+  short_description: "Prepare a project folder for Git and shared Beads"
+  default_prompt: "Use $make-ready to prepare this folder for Git and Beads."
