@@ -57,24 +57,26 @@ Use the native lint headings for the issue type. Epics use `## Success Criteria`
 
 Add a comment from a UTF-8 file with `bd comments add ID --file worklog.md`. Use dated bullet groups for findings, decision and evidence. Record failed attempts that affect the next decision. Close completed child tasks, record verification and remaining references, then use `bd close ID --reason '…'`. For project status, filter with `bd list --all --limit 0 --metadata-field project=print --json` and inspect status and assignee. `bd children EPIC --json` shows immediate owned issues. Include blocked and deferred work when answering what remains.
 
-## Verify audit and recovery
+## Interaction capture and Git handoff
+
+`bd history ID --events` shows the issue history stored in the database. With `audit.enabled` enabled, Beads can also append events to the JSONL file, including status changes on close. Add an explicit event for work someone might want to trace later, such as the outcome of a tool run. Supply the real actor, issue and outcome. Keep credentials and private transcripts out of entries.
 
 ```zsh
 bd config get audit.enabled
-bd config set audit.enabled true
 bd audit record --kind tool_call --tool-name verify-rail-fit --issue-id b-print-fit-lid --exit-code 0
-bd history b-print-fit-lid --events
 ```
 
-The database stores issue history. The JSONL sidecar records explicit interactions. Check that each recorded entry appears in the owning tracker’s sidecar with its issue and actor. Capture decisions, commands by purpose and outcomes. Keep credentials and raw private transcripts out of records.
+Make-ready enables capture for a new tracker. Use `bd config set audit.enabled true` to opt an existing tracker in. An existing log belongs in Git regardless of the current setting. Locate it with `bd where --json`, follow redirects to the actual file, and run Git commands from its owning checkout. Include pending entries with the related work. If the tracker lives in a different checkout or closing the issue adds another entry, make a focused local commit there. Preserve unrelated staged work.
 
-From the Git checkout owning the resolved sidecar, inspect the pending lines, existing index and applicable Git hooks. For a new log check `git check-ignore -v -- .beads/interactions.jsonl` and fix the owning ignore rule where needed. Use the scoped checkpoint below, including when unrelated files are staged. Checkpoint the rest of the task in appropriate local commits. Verify the checkpoint hook respects the selected paths. Recheck the log if another writer appended concurrently.
+After the final Beads write, check the actual file if present. The first command must list the file and the second must produce no output. For an ignored or missing-from-Git log, inspect the matching rule and establish its intended project repository. Preserve existing entries.
 
 ```zsh
-git add -- .beads/interactions.jsonl
-git commit --only -m 'chore(beads): checkpoint interaction audit' -- .beads/interactions.jsonl
 git ls-files --error-unmatch -- .beads/interactions.jsonl
 git status --short -- .beads/interactions.jsonl
 ```
+
+Git should ignore `.beads.gate.lock` beside the tracker. Beads holds a filesystem lock on that path while running and reuses it on the next invocation. Leave it on disk. Check the effective rule with `git check-ignore -v -- .beads.gate.lock`. If the lock is already tracked, remove only its index entry with `git rm --cached -- .beads.gate.lock` and commit the change.
+
+## Tracker recovery
 
 A missing workspace, lock failure, schema disagreement, unreadable store or broken redirect stops project work. Inspect `bd where --json`, the nearest marker, the actual Git root/worktree and effective CLI. Inspect local diagnostics appropriate to the installed backend. Repair within authority, then repeat the original failing operation. Protect existing data before a migration. Reinitialization, skipping schema checks, or adopting a different database can lose identity or history. If repair requires a new permission, report the exact failure, owner and requested operation.

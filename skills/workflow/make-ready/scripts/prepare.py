@@ -74,6 +74,7 @@ def prepare(args):
         raise ValueError("Choose the intended project directory outside Git and Beads metadata.")
     root = git_root(path)
     tracker = locate(path)
+    new_tracker = tracker is None
     marker = None
     for directory in (path, *path.parents):
         if directory == Path.home():
@@ -105,7 +106,7 @@ def prepare(args):
                 raise ValueError("bd init can check remote history. Identify the configured endpoint and obtain approval for that check first.")
         elif any((path / f).exists() for f in (".gitignore", ".gitattributes")):
             raise ValueError("The new Git repo would adopt existing ignore/attributes files in the init commit. Isolate them first.")
-        print("Initialize local Git and Beads with prefix b. bd init creates a local setup commit.")
+        print("Initialize local Git and Beads with prefix b and enable interaction capture. bd init creates a local setup commit.")
         if args.apply:
             if root != path:
                 run(path, "git", "init")
@@ -120,18 +121,31 @@ def prepare(args):
         if git_root(owner) in (None, Path.home()) and owner != Path.home():
             raise ValueError(f"Establish the intended Git owner for the audit file at {tracker}.")
         enabled = run(owner, "bd", "--sandbox", "config", "get", "audit.enabled").stdout.strip().lower()
-        if enabled != "true":
+        if new_tracker and enabled != "true":
             print(f"Enable interaction auditing in {tracker}")
             if args.apply:
                 run(owner, "bd", "--sandbox", "config", "set", "audit.enabled", "true")
                 if run(owner, "bd", "--sandbox", "config", "get", "audit.enabled").stdout.strip().lower() != "true":
                     raise ValueError("The audit setting did not persist.")
-        ignore = run(owner, "git", "check-ignore", "--no-index", "-q", "--", ".beads/interactions.jsonl", check=False)
+        lock = tracker.name + ".gate.lock"
+        if run(owner, "git", "ls-files", "--", lock).stdout:
+            raise ValueError(f"Remove {owner / lock} from the Git index and keep it on disk.")
+        gate_ignore = run(owner, "git", "check-ignore", "-q", "--", lock, check=False)
+        if gate_ignore.returncode == 1:
+            raise ValueError(f"Add an effective Git ignore rule for {owner / lock} and leave the lock on disk.")
+        if gate_ignore.returncode:
+            raise ValueError(gate_ignore.stderr.strip())
+        log = str(Path(tracker.name) / "interactions.jsonl")
+        ignore = run(owner, "git", "check-ignore", "--no-index", "-q", "--", log, check=False)
         if ignore.returncode == 0:
-            detail = run(owner, "git", "check-ignore", "--no-index", "-v", "--", ".beads/interactions.jsonl")
+            detail = run(owner, "git", "check-ignore", "--no-index", "-v", "--", log)
             raise ValueError(f"Resolve the audit file ignore rule: {detail.stdout.strip()}")
         if ignore.returncode != 1:
             raise ValueError(ignore.stderr.strip())
+        if (owner / log).is_file():
+            status = run(owner, "git", "status", "--porcelain", "--untracked-files=all", "--", log)
+            if status.stdout:
+                print(f"Commit the pending interaction log in {git_root(owner)}: {owner / log}")
     pointer_file(path, args.apply)
 
 
