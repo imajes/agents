@@ -40,9 +40,9 @@ Handoff requirements:
   - follow-up bead IDs
 
 Authority:
-  Commit: <allowed or not allowed>
-  Code push: <allowed or not allowed>
-  Dolt pull/push: <allowed or coordinator-only>
+  Local commits: <owned paths and checkpoint scope>
+  Push: <exact source revision, remote and destination explicitly approved by James, if any>
+  Dolt sync: <coordinator and any exact approved push>
   Close bead: <worker or integrator>
 ```
 
@@ -79,7 +79,7 @@ Coordination:
   - Do not pull tracker state remotely from a sibling worktree.
 
 Authority:
-  <explicit commit, push, sync, close, and cleanup authority>
+  <checkpoint scope, exact push/rewrite approvals, sync, close and cleanup authority>
 
 Return:
   <required handoff contract>
@@ -93,7 +93,7 @@ The dispatch message must state that other agents may be editing the shared repo
 Ready for integration
 
 Branch: <branch>
-Head: <full commit ID or uncommitted>
+Head: <full local checkpoint commit ID>
 Base used: <full commit ID>
 
 Changed paths:

@@ -21,13 +21,13 @@ Use for prompts like:
 - "commit the changes"
 - "create the commit message"
 
-This skill should be the default commit workflow unless the user explicitly requests a different format.
+This skill should be the default commit workflow unless the user explicitly requests a different format. Each push and each history rewrite requires James’s explicit approval for that exact operation.
 
 ## Output requirements
 
 1. Subject must follow Conventional Commits:
    - `<type>(<scope>): <summary>` or `<type>: <summary>`
-2. Ask whether the message should consider staged changes only or the full working tree before inspecting diffs.
+2. Inspect the index and working tree to identify task-owned changes. Use the user’s selected scope when specified.
 3. Review only the scope the user selected before drafting the message.
 4. Body must be multi-line markdown bullets grouped by area with clear narrative.
 5. No literal `\n` escape text in commit message output.
@@ -35,7 +35,7 @@ This skill should be the default commit workflow unless the user explicitly requ
 
 ## Quick start
 
-1. Ask whether to inspect staged changes only or all current changes in the repo.
+1. Identify the intended checkpoint and paths. Make regular local commits and commit all task work before handoff.
 2. Inspect the selected scope:
    - staged only: `git -C <repo> diff --cached`
    - all changes: `git -C <repo> status --short` and `git -C <repo> diff`, plus `git -C <repo> diff --cached` if staged changes exist

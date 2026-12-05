@@ -12,7 +12,7 @@ Use one shared Beads workspace as the coordination plane and one isolated Git br
 1. Read the active user, repository, and orchestrator instructions.
 2. Run `bd prime` before implementation when a Beads workspace resolves.
 3. Preserve unrelated dirty or untracked files.
-4. Follow the active Git and remote-sync policy. Do not infer authority to commit, push, pull, migrate, force, or delete.
+4. Commit ongoing work locally at regular checkpoints and finish with all task changes committed. Get James’s explicit approval for each exact push and for any operation that rewrites or discards history. Preserve repository-specific restrictions on remote access, migrations and deletion.
 5. Use Beads for durable task tracking. Do not create a Markdown TODO list as a parallel source of truth.
 
 If Beads is not initialized, do not run `bd init` merely because this skill triggered. Initialize only when the user or repository workflow authorizes it.
@@ -143,9 +143,9 @@ If multiple agents must share one physical worktree, their owned paths must be d
 Sibling worktrees see the same local Beads state immediately. Treat remote synchronization as a coordinator-controlled cross-clone boundary:
 
 1. When authorized, pull once before fan-out while local writers are quiescent.
-2. Publish claims promptly when independent clones need to see them.
-3. Push dependency and handoff checkpoints as required by the collaboration cadence.
-4. At fan-in, quiesce tracker writers, create any required Dolt checkpoint, then push once.
+2. Identify the exact remote, source revision and destination when independent clones need a claim.
+3. Obtain James’s explicit approval for the exact push before publishing a claim or checkpoint.
+4. At fan-in, quiesce tracker writers and create the required local checkpoint. Apply the same exact-approval rule to any push.
 
 Code and tracker sync are separate operations:
 
@@ -202,10 +202,10 @@ Do not assume chat scrollback is the authoritative work state.
 Before every thread ends:
 
 1. Run the required focused and task-level validation for any code changes.
-2. Inspect the worktree's Git status and preserve all needed work.
-3. Record branch, commit or dirty state, tests, decisions, blockers, and next action in Beads.
+2. Commit all work belonging to the task locally and inspect the worktree’s Git status.
+3. Record the branch, commit, tests, decisions, blockers and next action in Beads. During an interrupted handoff, identify remaining work.
 4. Close only if the delivery boundary is actually satisfied; otherwise leave the issue open or in progress with a resumable handoff.
-5. Follow the active commit, code-push, Dolt-sync, and cleanup authority.
+5. Apply the exact approval requirements to pushes and history changes during cleanup.
 6. Report changed files, validation, Beads status, and any authorized action that remains undone.
 
 Ending a Codex thread does not complete its bead. Closing a bead does not remove or preserve its worktree automatically.

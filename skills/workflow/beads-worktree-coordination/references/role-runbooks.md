@@ -28,7 +28,7 @@ Pass each worker all of the following:
 - outcome and acceptance criteria;
 - required tests;
 - known sibling tasks and shared hotspots;
-- commit, push, sync, and close authority;
+- checkpoint scope, exact push or rewrite approvals, sync and close authority;
 - required handoff format.
 
 Never assume a spawned agent has a separate checkout. In shared-filesystem agent systems, the parent must either give the worker an isolated worktree or enforce disjoint file ownership.
@@ -70,13 +70,13 @@ Never assume a spawned agent has a separate checkout. In shared-filesystem agent
 - Keep code, tests, and generated changes scoped to the same contract.
 - Run the narrowest meaningful validation, then the required task-level gates.
 - Do not pull Beads remotely just to see sibling updates; a shared local workspace already contains them.
-- Do not commit, push, close, or sync unless the dispatch contract grants that authority.
+- Commit ongoing work locally at regular checkpoints and finish with all task changes committed. Get James’s explicit approval for each exact push and for any operation that rewrites or discards history. Follow the dispatch contract for issue closure and remote sync.
 
 ### Handoff
 
 Record:
 
-- branch and head commit, or state clearly that changes are uncommitted;
+- branch and head commit covering the worker’s changes;
 - exact changed paths;
 - tests and results;
 - acceptance-criteria status;
