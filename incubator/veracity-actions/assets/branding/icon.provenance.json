@@ -1,0 +1,27 @@
+{
+  "embedded_assets": {
+    "icon.svg": "0525801e5cb0e4edaec66a277d32215a3036adeba8282339ca63e1722c812e3a",
+    "icon-dark.svg": "92b16bcc7f2630f4197215b7e3f44dc928287885c3904f0c5a778e5898d79ec2"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "list-check",
+    "family": "sharp",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/sharp-thin/list-check.svg",
+      "sha256": "15ef428e7643a613ba7caf5deecc06a883efcce98c8f5626a164232dbcfe6282"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}
