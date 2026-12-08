@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "6515b52f8779b69ca228b666dfd694cda57645de144024c098c7cec88bbc9e8b"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "diagram-project",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/diagram-project.svg",
+      "sha256": "a7f8307073fa36583fe57cb3ebd4a6ff7abfa823df95a4d27c86675a24a7d199"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

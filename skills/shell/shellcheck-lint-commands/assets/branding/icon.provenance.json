@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "e92adef67fa5acb41603938d0fb2cd9d38cba871c3c8208e808b0ceada18912a"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "spell-check",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/spell-check.svg",
+      "sha256": "5772a179bc1a21c0033f35fac78fd2eca4fc4aa36d04ba76a1b13e095b21cf18"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

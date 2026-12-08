@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "ee7207b3363616d7912af4dfa6079c75232a340d41ff815eff0acd8957b54213"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "stopwatch",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/stopwatch.svg",
+      "sha256": "8cc07e5c1d699e172794cbeeabbf0948aa706aae86f3a81015b950996efacb96"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

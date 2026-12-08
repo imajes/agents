@@ -73,3 +73,5 @@
 
 sync:
     remote: "git+ssh://git@github.com/imajes/agents.git"
+audit:
+    enabled: true

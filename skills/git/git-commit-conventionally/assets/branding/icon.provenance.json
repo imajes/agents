@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "fb1696b52251c62e48c1a1a0063fd6966549a1be6a7e25812c6bf5b5bbffb758"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "code-commit",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/code-commit.svg",
+      "sha256": "cad1175fe7a560fd636d7bed1907024e7936119159723d040d3023b0e18de8b4"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

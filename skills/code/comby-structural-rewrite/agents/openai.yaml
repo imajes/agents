@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: Comby Structural Rewrite
   short_description: Run code-shaped rewrites where regex is brittle
   default_prompt: Use $comby-structural-rewrite for structure-like rewrites when AST

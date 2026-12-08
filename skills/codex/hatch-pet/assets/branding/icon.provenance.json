@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "58a8c5069811b98ca402b1158b424bbd7aa18134e643df75f4da12271fb79842"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "egg",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/egg.svg",
+      "sha256": "430d489e46cdd38aca90d3ee9cbb04fd2f751aa417c6d3f6448802b29c956674"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

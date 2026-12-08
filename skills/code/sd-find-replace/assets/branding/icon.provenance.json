@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "c7bcd211da4cc62c71c6f77a192d6557bde2ce8194e8ec67c81487659d297323"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "magnifying-glass",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/magnifying-glass.svg",
+      "sha256": "f0fd52eec534e55d29f7d6b16c65631f58a483205a4170c6f24a2b90a5581b57"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

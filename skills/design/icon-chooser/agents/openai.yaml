@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: "Icon Chooser"
   short_description: "Find meaningful icons and deliver styled SVG or PNG"
   default_prompt: "Use $icon-chooser to suggest suitable icons for this artifact and deliver the selected files with integration guidance."

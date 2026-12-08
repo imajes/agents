@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: SD Find Replace
   short_description: Run clear text substitutions with sd safely
   default_prompt: Use $sd-find-replace only for literal lexical substitutions; escalate

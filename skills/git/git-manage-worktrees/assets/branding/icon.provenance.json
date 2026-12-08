@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "842521c1bed34ee5442ad12140095d97f1f1b9ca23c9a48ba7078b6e56961b28"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "code-branch",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/code-branch.svg",
+      "sha256": "d4acac26337695c8dc59fbf24d98ee6816aac29536c8e80a646aee816975c419"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

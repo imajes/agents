@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "297ebe836f6c79ebf19b38d88f6a1f2afba857686702fa3c44cda6a9d3ae3328"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "bell",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/bell.svg",
+      "sha256": "e2f4f679788ad84fdd97b15fb9ddb350e3daf1ca1caa70db68de8748c7071380"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

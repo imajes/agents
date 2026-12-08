@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: Commit Conventionally
   short_description: Conventional commits with grouped narrative body
   default_prompt: Use $git-commit-conventionally to create a Conventional Commit message

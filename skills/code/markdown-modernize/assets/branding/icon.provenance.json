@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "97aa41a5771d9ef922cdada84b1cb9124e485042fa3e254bed18bdd4362512ac"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "file-pen",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/file-pen.svg",
+      "sha256": "7e70341eae92547469d869a4aa9538d0f37c6db5564265beeb2c6f42707d3dd1"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}
