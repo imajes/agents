@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "01c7349b7bbd8c1ad8332498ed81802d2f59cd39fb9e49c8ad9dc55b89fcfdb0"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "signs-post",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/signs-post.svg",
+      "sha256": "0675a7879377187728fba8eecf20d48bdecc8ac53bc969c44ace24214f6b0a9a"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

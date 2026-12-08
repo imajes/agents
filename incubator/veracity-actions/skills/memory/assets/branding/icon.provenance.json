@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "91ff60dda8d52d6aa3ef392f3080f051d03e8222fac819ca1fabd5297fc36fc6"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "brain",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/brain.svg",
+      "sha256": "9e5b54f91faf714bce7889081618d596ee226a635f63e24cf93fd3e209d2b662"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

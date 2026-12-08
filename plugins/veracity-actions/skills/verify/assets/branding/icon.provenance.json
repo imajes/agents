@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "e5e453db233a2fdd8abe9be7b56d874be64316fdd53ec53e89832272ed3be92d"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "badge-check",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/badge-check.svg",
+      "sha256": "c9e3d5f7d1a878ef7c9ac300709182a35de4ab9cd7f69e183418d5c88f1a214b"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

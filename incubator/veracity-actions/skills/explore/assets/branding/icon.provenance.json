@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "7a349ed6cf98a5268b5dba04153d17b04ddb054870be0d3056d2cdd8d5eaf49b"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "compass",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/compass.svg",
+      "sha256": "75af72be4d902fe25b1ab70460034889cf797ac27f84684271c7ce2043a252a0"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

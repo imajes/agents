@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: "Veracity \u00b7 Explore (stub)"
   short_description: "Preview the explore action surface."
   default_prompt: "Use $explore for one turn on this alternative, then return to the migration plan."

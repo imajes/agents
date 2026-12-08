@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "623c0d0e8997cecfcc06d65e3aa5b85f893090aaeab97c0da0808c37a569528c"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "circle-question",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/circle-question.svg",
+      "sha256": "887be3ea96d9cda97d7e14974ef0697f64d7a69790fb57f82a2e14d265e2a0eb"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

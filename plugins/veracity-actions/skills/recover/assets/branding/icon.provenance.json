@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "49457e666c2bab72bf19fd86dde32aa7463ce493297de0fe51a5be5ef0039bd4"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "rotate-left",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/rotate-left.svg",
+      "sha256": "d500b85a8f3f34791ec53bd770d66f8cd38f7c1a69f07066779a5c562d6b4663"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

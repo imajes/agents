@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "b4735be850623a3d60b2b8e069b993a8b01649de6457625719bd6de9a80171ee"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "file-circle-check",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/file-circle-check.svg",
+      "sha256": "a8146777241506d547e0d1b489d3fe9359a22aa3ec7d61c0e673669a9f6bbd98"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

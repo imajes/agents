@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: "Veracity \u00b7 Artifacts (stub)"
   short_description: "Preview the artifacts action surface."
   default_prompt: "Use $artifacts to make a targeted, copy-safe update to this document."
