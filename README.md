@@ -45,6 +45,8 @@ These range from general tooling support to domain-specific workflows, including
 
 Most skill directories include a `SKILL.md` entrypoint plus any supporting scripts, references, assets, or agent metadata needed to make the skill practical.
 
+For ambiguous requests, the [product router](skills/workflow/product-route-skills/SKILL.md) selects a discovery, prioritization, or requirements workflow. The [design router](skills/workflow/design-route-skills/SKILL.md) selects a workflow for the requested artifact. Both discovery links resolve to the maintained skill files in [routers/](routers/). The [tooling router](skills/tooling-skill-router/SKILL.md) handles engineering tool selection.
+
 #### Managing product skills
 
 The complete provider repositories are pinned Git submodules under `upstream/`. Codex discovers the selected skills through relative directory symlinks in `skills/product/<provider>/`. The submodule pins and the links are the inventory.
