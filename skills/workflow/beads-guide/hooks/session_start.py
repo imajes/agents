@@ -8,6 +8,7 @@ import sys
 
 BD = "/opt/homebrew/bin/bd"
 GUIDE = "Use the global $beads-guide for project work."
+RECOVERY = "Use the current installed bd. Never download or use an older version. Report the blocker if recovery fails."
 
 
 def read_bd(cwd, *args):
@@ -62,7 +63,7 @@ def main():
             return
         message = context(event)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as error:
-        message = f"Beads context failed. Stop project work and resolve the tracker error. {str(error)[:450]} {GUIDE}"
+        message = f"Beads context failed. Stop project work and resolve the tracker error. {str(error)[:450]} {RECOVERY} {GUIDE}"
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": message}}))
 
 

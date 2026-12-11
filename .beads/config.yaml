@@ -3,6 +3,10 @@
 # All settings can also be set via environment variables (BD_* prefix)
 # or overridden with command-line flags
 
+# Agent upgrade policy: use the current installed bd. Never download, install,
+# build, or run an older version to make a tracker work. Report any tracker that
+# remains blocked and follow the user-wide beads-guide for forward migrations.
+
 # Issue prefix for this repository (used by bd init)
 # If not set, bd init will auto-detect from directory name
 # Example: issue-prefix: "myproject" creates issues like "myproject-1", "myproject-2", etc.

@@ -79,4 +79,19 @@ Git should ignore `.beads.gate.lock` beside the tracker. Beads holds a filesyste
 
 ## Tracker recovery
 
-A missing workspace, lock failure, schema disagreement, unreadable store or broken redirect stops project work. Inspect `bd where --json`, the nearest marker, the actual Git root/worktree and effective CLI. Inspect local diagnostics appropriate to the installed backend. Repair within authority, then repeat the original failing operation. Protect existing data before a migration. Reinitialization, skipping schema checks, or adopting a different database can lose identity or history. If repair requires a new permission, report the exact failure, owner and requested operation.
+A missing workspace, lock failure, schema disagreement, unreadable store or broken redirect stops project work. Check `bd where --json`, `command -v bd`, `bd version`, the nearest marker, and the actual Git root or worktree. Use the installed current client throughout recovery. Agents must never fetch or fall back to an older `bd`, including an alternate binary already installed. Use the installed backend's diagnostics. If the current client remains unusable, report the tracker path, binary path and version, failed command, exact error, and any action or permission needed from James.
+
+### Forward migrations
+
+1. Read the installed CLI's migration help and the release notes for the version change. `bd --sandbox --readonly --json migrate --inspect --` and `bd --sandbox --readonly --json migrate --dry-run --` can inspect or preview metadata where supported. `bd --sandbox --readonly migrate hooks --dry-run --` previews Git hook changes. A preview may itself be gated by the current schema.
+2. When the store is behind the installed client, verify the owning database, take a recoverable backup outside `.beads`, and quiesce other writers before applying a schema change. All clients that use the store need to be compatible with the upgraded schema. A schema ahead of the client calls for a current compatible installation through the normal update process. Keep schema checks enabled.
+3. On `reamde`, run `bd --sandbox migrate schema --` for a supported forward schema migration. Confirm the workstation with `scutil --get LocalHostName`. If the remote-backed migration gate requires a designated migrator, `reamde` has standing authority to run `bd --sandbox migrate schema --force --` after checking the configured upstream with James's permission and confirming there is no newer or divergent remote data to reconcile. This authority stays with `reamde` until James designates his replacement workstation. Other machines receive the published migration through the supported forward sync procedure for their backend. Stop and report any divergence or recovery that would discard local work.
+4. A bare `bd --sandbox migrate --` can advance local version metadata when the dry run confirms a forward version change and the existing repository and clone IDs are present. Keep `--update-repo-id`, issue transfers, sync-branch changes, hook application, legacy imports, and backend conversions outside routine upgrade recovery. Use `--force` only for the designated-migrator case above and leave persistent migration overrides unset.
+5. Follow the release's database verification steps, then repeat `bd where --json`, `bd --readonly list --limit 1 --json`, and the original failing operation when safe to retry. For a shared remote, record the local Dolt revision that contains the migration and obtain James's exact approval before publishing it. Git and Dolt push approvals are separate from migration authority.
+
+On `reamde`, use `/opt/homebrew/bin/bd` in the preview commands to match the local Codex rules. For unforced schema changes, use this form from the owning workspace. Use the same environment prefix for the metadata command. The final `--` ends option parsing.
+
+```zsh
+/usr/bin/env -u BD_ALLOW_MIGRATE -u BD_ALLOW_REMOTE_MIGRATE -u BD_IGNORE_SCHEMA_SKEW \
+  /opt/homebrew/bin/bd --sandbox migrate schema --
+```
