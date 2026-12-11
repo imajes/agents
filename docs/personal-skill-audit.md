@@ -8,8 +8,9 @@ Give the collection six entrypoints. Use `$design` to choose a visual workflow, 
 
 I inventoried 55 `SKILL.md` paths under `~/.agents/skills`, following directory symlinks. That includes eight curated upstream product links and one hidden, repo-local Beads skill inside the linked `debug-last-turn` checkout. I used the installed files, the configured disable rules, the current session's available skills and tools, and a separate catalog probe. The dispositions reflect distinct capability, provider overlap, and compatibility with James's workflow. They are independent of usage frequency, which this audit did not measure.
 
-- **Retire first.** `sora-generate-video` has a retired backend. `figma-implement-design`, `figma-inspect-design`, and `github-address-comments` are disabled and have current routes. `grill-me` is a one-line wrapper around `grilling`. The active Documents skill already covers the local DOCX workflow. Local Impeccable and Juice installs compete with provider-owned versions. [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations#past-deprecations)
+- **Retire first.** `sora-generate-video` has a retired backend. `figma-implement-design`, `figma-inspect-design`, and `github-address-comments` are disabled and have current routes. The active Documents skill already covers the local DOCX workflow. [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations#past-deprecations)
 - **Fold into another workflow.** Keep CI triage, structural and literal rewrite recipes, repository inventories, shell composition rules, and approved external Playwright mechanics as references or helpers. The invocable units should match what James asks the agent to accomplish.
+- **Preserve shortcuts and consolidate installs on their own merits.** Keep `grill-me` as an explicit shortcut to `grilling`. Both Impeccable installs are active and overlap, with some local-only guidance to account for. Juice has one active standalone skill and a byte-identical copy in a plugin source folder.
 - **Move out of global discovery pending qualification.** `cra` currently steers ordinary signed-in browser work to Cra. `hatch-pet` is disabled and still has Codex-specific local packaging value. `linear-manage-tickets` assumes a connector that this session does not offer. `valkey-manage-ephemeral-state` demonstrates a lock that can survive indefinitely if the writer exits between acquisition and expiry.
 - **Keep the local advantages.** Examples include Font Awesome Pro Plus selection, print imposition and cut guides, the workbench camera, Codex turn diagnostics, ownership mapping, Rex commands tied to the installed CLI, and the Beads policy that applies to James's projects.
 
@@ -21,7 +22,7 @@ In the inventory below, **Keep** means retain a skill entrypoint, with repairs w
 | --- | --- | --- |
 | `design/SKILL.md` | Assess or change an interface, explore directions, implement a visual reference, choose an icon, lay out a physical kit | `frontend/` if that lane needs a separate decision table |
 | `plan/SKILL.md` | Frame a problem, prioritize, facilitate a decision, write requirements, set up or track a project | `product/<provider>/` for selected upstream product skills, `tracking/` for Beads |
-| `build/SKILL.md` | Rewrite code and configuration, review, measure performance, author shell, assess software security | `rewrite/`, `shell/`, `security/` |
+| `build/SKILL.md` | Rewrite code and configuration, review, measure performance, author shell, assess software security | `rewrite/SKILL.md`, `shell/`, `security/` |
 | `ship/SKILL.md` | Set up and coordinate a worktree, commit, triage PR feedback or CI | `worktrees/`, `references/github-ci.md` |
 | `operate/SKILL.md` | Use the browser, terminal, native desktop, Codex diagnostics or notifications | `browser/` for IAB guidance and approved external-browser exceptions |
 | `produce/SKILL.md` | Edit document files, narrate or transcribe audio, capture from the workbench camera | `documents/`, `audio/`, `capture/` |
@@ -50,14 +51,14 @@ Each home below is relative to `~/.agents/skills/` unless it starts with `incuba
 | `design/design-print-kits` | **Keep** → `design/design-print-kits` | Physical typography, safe margins, imposition, stock, and cut geometry justify a dedicated route. |
 | `design/figma-implement-design` | **Retire** → route through `figma:figma-design-to-code` | Disabled local workflow. The provider has a maintained design-context prerequisite and a SwiftUI route. |
 | `design/figma-inspect-design` | **Retire** → route through `figma:figma-use` and the relevant artifact skill | Disabled local setup and inspection guide. Current Figma skills own tool prerequisites and artifact-specific behavior. |
-| `design/icon-chooser` | **Keep** → `design/icon-chooser` | Distinct licensed library, semantic catalog, export, and integration workflow. |
+| `design/icon-chooser` | **Keep** → `design/icon-chooser` | Choose a meaningful icon from Font Awesome Pro Plus. Supply the SVG or PNG when the user needs the asset. |
 | `documents/docx-process-documents` | **Retire** → route through `documents:documents` | The active provider already has local creation, editing, rendering, tracked changes, and visual QA. The older guide's `/tmp` examples also conflict with workspace rules. |
 | `git/git-commit-conventionally` | **Keep** → `ship/git-commit-conventionally` | Preserves James's commit format and explicit boundaries around push and history rewrite. |
 | `git/git-manage-worktrees` | **Keep** → `ship/worktrees/git-manage-worktrees` | Distinct branch, worktree, and desktop attachment mechanics. Verify its paths and rules against the current desktop contract. |
 | `git/github-address-comments` | **Retire** → GitHub connector via `ship` | Already disabled. The connector exposes PR review comments. Preserve a short fetch → scoped edits → verify route, with explicit authority for any external reply. |
-| `git/github-fix-ci` | **Fold** → `ship/references/github-ci.md` | Already disabled. The connector exposes run jobs, steps, and logs. Preserve useful failure extraction or the `gh` helper if it still adds coverage. |
-| `impeccable` | **Retire duplicate** → route through `impeccable:impeccable` | Both versions are exposed. They differ on disk, so check for a local-only command or patch before retiring the local install. Provider owns updates and hooks. |
-| `juice` | **Retire duplicate** → route through the canonical Juice integration | Personal and `plugins/juice/skills/juice` entrypoints are byte-identical. Preserve Juice as a selectable visual-direction workflow and give it one maintained source. |
+| `git/github-fix-ci` | **Fold** → `ship/SKILL.md` → `ship/references/github-ci.md` | Already disabled. Route “why did this PR fail CI?” to PR check and job-log triage. Use the GitHub connector first. Preserve the `gh` failure-extraction helper if it still adds coverage. |
+| `impeccable` | **Fold overlapping work** → `impeccable:impeccable` via `$design` | The active standalone `skills/impeccable/SKILL.md` declares 4.13.2. The active curated plugin declares 4.13.8. They cover the same main frontend workflows, but the standalone guide also exposes `foundations`. Preserve access to that capability until its role is settled and check that the provider supports the frontend commands James uses before retiring the standalone entry. |
+| `juice` | **Keep** → `design/juice` | `skills/juice/SKILL.md` is the active standalone entrypoint. `plugins/juice/skills/juice/SKILL.md` is a byte-identical packaging copy. The personal marketplace and Codex plugin config do not register that package. The configured `juice` MCP server supplies the standalone skill's tools. If the package is later enabled as the owner, migrate to its entrypoint at that point. |
 | `media/see-whats-nearby` | **Keep** → `produce/capture/see-whats-nearby` | Distinct workbench camera integration. Keep the project-owned source link and fix its hard-coded old skill path and temporary directory convention before moving. |
 | `media/sora-generate-video` | **Retire** | The Videos API and Sora 2 models shut down September 24, 2026. A video-understanding or editing skill serves a different request. |
 | `media/speech-generate-audio` | **Keep** → `produce/audio/speech-generate-audio` | Useful narration and batch TTS workflow. Check current models and route output to the authorized task workspace. |
@@ -66,7 +67,7 @@ Each home below is relative to `~/.agents/skills/` unless it starts with `incuba
 | `product/deanpeters/problem-framing-canvas` | **Keep** → `plan/product/deanpeters/problem-framing-canvas` | Guided problem exploration when actors, context, and causes are still unclear. |
 | `product/deanpeters/problem-statement` | **Keep** → `plan/product/deanpeters/problem-statement` | Goes from available evidence to a concise statement. |
 | `product/deanpeters/workshop-facilitation` | **Keep** → `plan/product/deanpeters/workshop-facilitation` | Group workshop pacing and facilitation are distinct from owner interviews. |
-| `product/mattpocock/grill-me` | **Retire** | Seven-line alias for `grilling` with a tool-call convention from another runtime. Preserve the familiar phrase as a `plan` route. |
+| `product/mattpocock/grill-me` | **Keep as a shortcut** → `plan/product/mattpocock/grill-me` | Its seven lines forward to `grilling`. An explicit alias gives James a useful command with one shared interview workflow. Test the existing handoff in Codex. If needed, use a tiny Codex-facing wrapper that reads the canonical `grilling` skill and preserves explicit-only invocation. |
 | `product/mattpocock/grilling` | **Keep** → `plan/product/mattpocock/grilling` | A decision-tree interview when James asks to stress-test his thinking. Use the provider's scope and delegation only when available and authorized. |
 | `product/phuryn/create-prd` | **Keep** → `plan/product/phuryn/create-prd` | Delivers a distinct requirements artifact with scope and release criteria. |
 | `product/phuryn/prioritization-frameworks` | **Keep** → `plan/product/phuryn/prioritization-frameworks` | Useful for comparing candidate investments and choosing a decision model. |
@@ -87,6 +88,14 @@ Each home below is relative to `~/.agents/skills/` unless it starts with `incuba
 | `workflow/linear-manage-tickets` | **Incubate** → `incubator/linear-manage-tickets` or an owning repo when a connected workflow needs it | This session offered a Linear install recommendation and no Linear connector tools. The local flow still assumes MCP installation, login, a legacy feature toggle, and restart. Qualify using the real connection. |
 | `workflow/make-ready` | **Keep** → `plan/tracking/make-ready` | Explicit setup is separate from using a tracker. Move with the Beads guide and preserve its generated pointer and helper. |
 | `workflow/product-route-skills` | **Fold** → `plan/SKILL.md` | The current product decision table becomes the planning entrypoint. Migrate the link to `routers/product-route-skills` and its callers together. |
+
+## Where CI and rewrite guidance goes
+
+| Request | Which skill handles it | What moves into that workflow |
+| --- | --- | --- |
+| “Find out why CI failed on this PR” | `$ship` → `ship/references/github-ci.md` | `github-fix-ci`'s PR check → failing job → relevant log → diagnosis sequence. If a fix is requested, stay in the same task and use `$build` for the code change and tests as needed. |
+| “Convert this code pattern across the project” | `$build` → `build/rewrite/SKILL.md` → `build/rewrite/references/structural-fallback.md` when the AST route is unsuitable | Comby's pattern matching, match-only preview, and small-batch rewrite recipe. The rewrite router checks whether Comby is installed. AST-aware edits use `ast-grep-refactor` where supported. |
+| “Replace this exact string everywhere it appears in these files” | `$build` → `build/rewrite/SKILL.md` → `build/rewrite/references/literal-replacement.md` | `sd`'s literal replacement procedure. Preview matching text and files, apply the replacement to the selected scope, and review the diff. An explicit request to use `sd` still chooses `sd`. |
 
 ## How the router works
 
@@ -122,7 +131,7 @@ For a task, choose the first fitting route and load the selected workflow.
 | Explore visual directions before choosing one | `product-design:ideate`. Use Juice for a requested finished visual direction or when the active Juice workflow applies. |
 | Edit a Figma design or implement a Figma node | Choose the specific Figma skill from the catalog and follow its prerequisites. |
 | Implement from a selected screenshot or eligible live reference | `product-design:image-to-code` or `product-design:url-to-code`, according to the source. |
-| Choose and export an existing icon | [icon-chooser](icon-chooser/SKILL.md) |
+| Choose an icon for a button, screen, or document | [icon-chooser](icon-chooser/SKILL.md) |
 | Lay out a physical kit of cards, checklists, or cut sheets | [design-print-kits](design-print-kits/SKILL.md) |
 | Make an original raster, vector, or 3D design asset | Use the matching asset route in the catalog. |
 
