@@ -13,6 +13,8 @@ metadata:
 
 Route tasks to the most specific curated tooling skill(s) with consistent precedence rules.
 
+**Use `fd` first for file and directory discovery.** Use `find` only when `fd` is unavailable or a required operation has no `fd` equivalent. Use `rg` to search file contents.
+
 ## Quick start
 
 1. Identify the primary operation: `rewrite`, `review`, `yaml edit`, `benchmark`, `watch loop`, `state handoff`, `shell safety`, `destructive deletion`, `repo survey`, `worktree orchestration`.
