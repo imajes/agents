@@ -36,4 +36,4 @@ Re-read the request and every accepted revision. For each surviving criterion re
 
 Finish when the active criteria hold. Resist adding a new quality bar during handoff. If blocked, record what is verified, what remains, the condition for resuming and the next useful check. Keep the issue open for incomplete required work. Follow the tracking and commit workflows. Give James the result, supporting evidence and any decision that still matters in the shortest useful form.
 
-See [worked decisions](references/decisions.md) for scope changes, investigations and handoffs.
+For recovery, forks, idea capture or a cross-thread handoff, use [continuity](references/continuity.md). See [worked decisions](references/decisions.md) for scope changes, investigations and handoffs.

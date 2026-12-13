@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence brief"
+  short_description: "Show what supports a decision and what is uncertain"
+  default_prompt: "Use $evidence-brief to show what is observed, inferred and still uncertain about this recommendation."
