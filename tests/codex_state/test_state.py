@@ -12,7 +12,7 @@ from fixtures import OWNER, sample, write
 
 SCRIPT = Path(__file__).resolve().parents[2] / "incubator/codex-state/scripts/state.py"
 sys.path.insert(0, str(SCRIPT.parent))
-import state
+import storage as state
 
 
 class StateTest(unittest.TestCase):

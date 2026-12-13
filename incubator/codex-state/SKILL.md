@@ -16,3 +16,14 @@ The native backup includes all committed settings at the read transaction, inclu
 The native database is the recovery copy. The JSON groups fields by scope and key, keeps order within arrays, and contains full private prompts, draft documents, identity and project links. [policy.py](scripts/policy.py) lists credential fields replaced by SHA-256 markers. Those markers disclose equality and can be guessed for low-entropy secrets. Unknown fields and free text can also contain sensitive information. Keep JSON out of Git and automated summaries pending an explicit privacy decision.
 
 Omit only a recognized owner-scoped `chatgpt-search-results-v2` from the text. On a changed shape or successor, retain it and warn. Inspect structure privately before extending the rule. Preserve new fields by default. A malformed row, duplicate JSON key or unexpected database schema stops publication.
+
+## Git comparison
+
+The `textconv` subcommand takes one SQLite path. Git appends that filename automatically. Use per-command overrides with only the target path. First verify `git -C "$HOME/.codex" check-attr diff -- .codex-global-state.sqlite` reports `sqlite3`. If another driver owns the path, adapt the override to that driver. Avoid running a raw dump. Keep Git temporary blobs under the private thread workspace.
+
+```zsh
+driver="python3 -B \"$skill/scripts/state.py\" textconv --"
+TMPDIR="$workspace" git -C "$HOME/.codex" -c diff.sqlite3.cachetextconv=false -c "diff.sqlite3.textconv=$driver" diff --no-ext-diff --textconv -U0 "$before" "$after" -- .codex-global-state.sqlite
+```
+
+Omit `"$after"` for the working tree. Git can miss changes confined to WAL pages, so use direct capture for live recovery. The view uses selected labels, permission counts, limited preference values and fingerprints for private or unknown data. It changes display only. A historical Git blob can only represent pages Git stored.
