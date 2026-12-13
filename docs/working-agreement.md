@@ -6,6 +6,12 @@ The aim is to help James notice scope creep, recover the starting intention and 
 
 **Current standing.** [James’s original guide](../../.codex/AGENTS.md) is active. [The applied rewrite](../../.codex/.AGENTS.md.STAGED) and [longer draft](../../.codex/.workspaces/af545cd8--working-guide/01-drafts/AGENTS.contract.md) are proposals. The [six choices the assistant made prematurely](working-agreement/record.md) are open. Publication and final guide verification are deferred. The four [personal workflows](working-agreement/artifacts.md) remain installed from the earlier pass.
 
+## Rearrange the agreement
+
+[Open the visual rundown](working-agreement/rundown/index.html) · [Nine starting cards](working-agreement/rundown/opening.png) · [How to work together](working-agreement/rundown/README.md) · [All 168 cards](working-agreement/rundown/card-index.md)
+
+Try one question at a time. Each card includes a benefit, a tradeoff and a source passage. The [proposed narrative](working-agreement/rundown/orders/story.md), [needs](working-agreement/rundown/orders/needs.md), [possible homes](working-agreement/rundown/orders/homes.md) and [skill assessment](working-agreement/rundown/skills.md) show different ways to group them. The [critical reading exercise](working-agreement/rundown/critical-reading.md) asks what happens to confidence when a source changes.
+
 ## Start with one question
 
 - [Who are these controls for?](working-agreement/why.md) James’s explanation beside the April warning.

@@ -6,7 +6,7 @@
 
 ## Direction in force for this work
 
-James wants a usable operating agreement that protects initiative and makes the basis for claims and action visible. The eventual deliverable is a rewritten global guide. The present assignment is to restore James’s copy, keep the proposals, organize the evidence and discuss the substance. Length can wait. No choice in the six rows below has been adopted by this discussion.
+James wants a usable operating agreement that protects initiative and makes the basis for claims and action visible. The eventual deliverable is a rewritten global guide. James’s original is restored. The [bounded review assignment](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J16-review-scope.txt) led to a [rearrangeable draft](rundown/README.md) and [questions about skills](rundown/skills.md). The next step is joint discussion. Length can wait. No choice in the six rows below has been adopted by this discussion.
 
 ## December 13 timeline
 
@@ -30,6 +30,7 @@ Times are local to Chicago. The message links preserve the original words. The [
 | 16:06–16:07 | [James described changed inputs](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J13-changed-premises.txt) and [daily over-refinement](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J14-daily-refinement.txt). | The record needs to show both the basis for a result and what needs reconsideration if an input changes. Refinement past the finish line deserves its own case. |
 | 16:09 | [James requested a rearrangeable rundown](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J15-rundown.txt). | Separate individually discussable elements into files and bring them together in multiple orders. A proposed placement stays open. |
 | 16:14 | [James bounded the review work](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J16-review-scope.txt). | Prepare individual pieces with evidence and tradeoffs, a visual review tool, possible sections and story order, and candidates for skills. Reconvene before adopting anything. |
+| 16:25 | [James described confidence bunching at 96–99%](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J17-confidence-range.txt). | The problem includes whether the assessment can distinguish the evidence behind different claims. Treat source evaluation, the estimate and its presentation as separate questions. |
 
 ## Six open proposals
 

@@ -14,6 +14,10 @@
 | [November reboot report](../../../Projects/ai/veracity/docs/nov-reboot/00-overview.md) | Historical research, product alternatives, proposed experiments and a [register](../../../Projects/ai/veracity/docs/nov-reboot/09-register.md). | A recommendation or proposed target is evidence of a plan. Results still need the corresponding trial. |
 | [December workflows and presentation trial](artifacts.md) | Four personal skills, a Git workflow change and a visual example. | Joint adoption, automatic selection across fresh sessions, portability and James’s experience of the example. |
 
+## Try different boundaries
+
+The [skill assessment](rundown/skills.md) compares existing workflows and possible new ones. The [Skills view](rundown/index.html#skills) groups the supporting cards by job. The [Placement view](rundown/index.html#homes) asks what should remain visible when a workflow does not load. For example, checking independent evidence could be a procedure. Being candid about an unverified claim still matters in every conversation.
+
 ## Which comes first?
 
 The [October 30 update](../../../Projects/ai/veracity/docs/nov-reboot/13-ongoing-development.md) records the choice to stub all actions before implementing any one of them. The [initial proposal](../../../Projects/ai/veracity/docs/nov-reboot/09-register.md) P-08 had considered capture, retrieval and return as a first working loop. The [December assistant recommendation](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/A11-packaging.txt) favored an evidence brief. Those are different histories and rationales. The current instruction is to discuss the value of the mechanisms together.

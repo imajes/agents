@@ -4,6 +4,10 @@
 
 **Open · P1.** The assistant proposed generally avoiding numerical confidence. James pointed out that other assistants have repeatedly moved to discard it. There is no decision here to remove, retain or redraw the scale.
 
+## When every answer sounds equally certain
+
+[James reported](../../../.codex/.workspaces/af545cd8--working-guide/03-sources/messages/J17-confidence-range.txt) that earlier assistants often placed almost everything between 96% and 99%. This records his experience. No historical distribution was calculated. Spreading scores out by decree would reproduce the problem in a different form. What evidence would warrant a materially different estimate? [Compare the same claim across four sources](rundown/critical-reading.md).
+
 ## Three different questions
 
 | James may want to know | What an answer could expose | What it would still leave open |
@@ -14,7 +18,7 @@
 
 ## What came before
 
-[April’s audit table](../../operating-contract/v1/NOTES_AND_IMPROVEMENTS.md), AC-02, AC-06 and AC-13–14, connected inspectability to hidden assumptions and confidence scope. [V1](../../operating-contract/v1/CONTRACT.md), lines 121 onward, used High, Medium, Low, Mixed and Unknown with an explicit scope. “Mixed” allowed uneven support across claims. Section 5 of the notes gives the reason to demand the basis even at high confidence.
+[April’s audit table](../../operating-contract/v1/NOTES_AND_IMPROVEMENTS.md), AC-02, AC-06 and AC-13–14, connected inspectability to hidden assumptions and confidence scope. [V1](../../operating-contract/v1/CONTRACT.md), lines 121 onward, used High, Medium, Low, Mixed and Unknown with an explicit scope. Those words already had approximate numerical anchors. High was about 85% or above, Medium about 60–85%, and Low below 60%. Mixed signaled uneven support across claims. Unknown marked a basis that could not be assessed. Section 5 of the notes gives the reason to demand the basis even at high confidence.
 
 [V2 B2](../../operating-contract/v2/OPERATING_CONTRACT.md), lines 416–547, put the evidence class, confidence estimate and basis beside the individual claim. Its wording matters.
 
@@ -50,5 +54,6 @@ For a harder comparison, consider two **derived** claims. “The reported result
 | E3 | What should appear with a high estimate? | Source, freshness, assumptions, conflicting evidence, limits, or the strongest reason the claim could be wrong. Which omissions would make an apparently strong answer unsafe to rely on? |
 | E4 | How should a change become visible? | Preserve the previous estimate, identify the premise that moved and show which earlier advice is affected. Compare that with replacing only the current answer. |
 | E5 | How would we know whether a display helps? | Ask James to spot an unsupported inference and decide what to check. Separately, if desired, test calibration only on predictions with observable outcomes. These answer different questions. |
+| E6 | How can James tell whether confidence actually discriminates between sources? | Compare directness, review status, method, independence and fit to the exact claim. A useful judgment could stay the same or move. The reason for either result should be visible. |
 
 [Veracity experiment E-09](../../../Projects/ai/veracity/docs/nov-reboot/08-experiments.md) proposes comparing claim annotations, labels and action receipts. It offers no completed comparison here. A receipt can establish that an action occurred. Its existence alone cannot establish that the conclusion drawn from it was sound.

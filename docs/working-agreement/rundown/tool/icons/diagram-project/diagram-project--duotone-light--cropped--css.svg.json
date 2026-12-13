@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "icon": "diagram-project",
+  "family": "duotone",
+  "weight": "light",
+  "format": "svg",
+  "mode": "css",
+  "canvas": "cropped",
+  "path": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/diagram-project/diagram-project--duotone-light--cropped--css.svg",
+  "manifest": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/diagram-project/diagram-project--duotone-light--cropped--css.svg.json",
+  "width": 32.0,
+  "height": 32,
+  "view_box": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+  ],
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondary_opacity": "source"
+  },
+  "source": {
+    "distribution": "Font Awesome Pro Plus",
+    "version": "7.3.1",
+    "asset": "desktop/svgs/duotone-light/diagram-project.svg",
+    "sha256": "36534944c7704887e991b26a241a5ae546eb8a5f58a81667900fd4f240d2ccfc"
+  },
+  "output_sha256": "86938fb2b67f925107ed1490dd16d67fc0962320c49455dfa1343e8dfccc9930",
+  "license": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/diagram-project/FONT_AWESOME_LICENSE.txt",
+  "dependencies": [
+    "Inline SVG: CSS variables may be set by the host."
+  ]
+}

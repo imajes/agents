@@ -13,6 +13,15 @@
 | [Expanded paper](../../.workspaces/af545cd8--working-guide/01-proposals/agreement-expanded.md) | Preserved before replacing the misleading document. | The original 86 lines plus 25 working-copy lines. The heading-to-label mapping tested coverage, not user agreement. |
 | [Presentation source, renderer output and checker](../../../.codex/.workspaces/af545cd8--working-guide/02-presentation/README.md) | Local experiment. | Static labels, tab associations and initial selection were checked. The original browser preview was blocked. Human usefulness and live interaction were unmeasured. |
 
+## Review materials
+
+| Artifact | What it contains | Scope of the check |
+|---|---|---|
+| [Card index](rundown/card-index.md) and [source map](rundown/source-map.md) | 168 individual Markdown files, 37 discussion questions and 200 proposed connections. | The quoted passages are locatable. All 45 v2 labels in the historical action map are represented. This checks coverage of labels, not complete preservation of meaning. |
+| [Rundown](rundown/index.html) and [reading guide](rundown/README.md) | A nine-card starting order, three complete arrangements and a selection of possible skill groups. | [The saved checks](../../.workspaces/af545cd8--working-guide/04-rundown/README.md) cover the data, moves, review notes and snapshots. Local file navigation was blocked in the in-app browser. Live interaction remains unverified. |
+| [Opening sheet](rundown/opening.png) | An independent visual summary of the opening order. | The titles and IDs match the nine cards. Its prompts are editorial suggestions. |
+| [Critical reading](rundown/critical-reading.md) and [skill assessment](rundown/skills.md) | A fictional correction exercise and proposed workflow boundaries. | Both are discussion material. No new skill or governing instruction was deployed for the board. |
+
 ## Personal workflows already present
 
 These four personal skills were promoted before the pause. They remain in the discoverable skills directory. The earlier trials provided their instructions to readers. A fresh client’s independent choice to activate them was not established by those trials. Adoption into a future agreement remains open.
