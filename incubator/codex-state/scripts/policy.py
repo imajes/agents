@@ -58,3 +58,16 @@ def result_matches(entry):
 def recognized_cache(scope, key, value):
     return (key == CACHE and OWNER.fullmatch(scope) is not None and isinstance(value, dict)
             and all(result_matches(entry) for entry in value.values()))
+
+# Exact fields only. An identifier like "token-count" or "password-hint-enabled"
+# is not evidence that a complete object should disappear.
+SECRET_FIELDS = {
+    "chatgptconversationresumetokensv1", "electronmacpushderegistrationtoken",
+    "accesstoken", "refreshtoken", "idtoken", "authtoken", "sessiontoken",
+    "token", "password", "passwd", "apikey", "clientsecret", "secret",
+    "privatekey", "authorization", "cookie", "setcookie", "credentials",
+}
+
+
+def credential(key):
+    return re.sub("[-_ ]", "", key.lower()) in SECRET_FIELDS

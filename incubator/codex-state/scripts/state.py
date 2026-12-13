@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Capture Codex Desktop's settings without modifying the source or an older capture."""
 import argparse
+import hashlib
 import json
 import sqlite3
 import sys
@@ -8,7 +9,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from policy import Number, recognized_cache
+from policy import Number, credential, recognized_cache
 
 
 class InvalidState(Exception):
@@ -103,6 +104,20 @@ def snapshot(source, target=None):
     return result
 
 
+def digest(value):
+    return hashlib.sha256(encode(value, pretty=False).encode("utf-8")).hexdigest()
+
+
+def protect(key, value):
+    if credential(key):
+        return {"$codex-state-private-sha256": digest(value)}
+    if isinstance(value, dict):
+        return {k: protect(k, v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [protect("", v) for v in value]
+    return value
+
+
 def project(records):
     scopes = {}
     for scope, key, raw in records:
@@ -113,7 +128,7 @@ def project(records):
             continue
         if key.startswith("chatgpt-search-results-"):
             print("codex-state: unfamiliar search store retained", file=sys.stderr)
-        scopes.setdefault(scope, {})[key] = value
+        scopes.setdefault(scope, {})[key] = protect(key, value)
     return scopes
 
 

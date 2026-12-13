@@ -110,3 +110,76 @@ class StateTest(unittest.TestCase):
         self.assertEqual(first, (self.root / "other/state.json").read_bytes())
         self.assertNotEqual((self.dest / "state.sqlite").read_bytes(),
                             (self.root / "other/state.sqlite").read_bytes())
+
+    def test_authored_and_organization_round_trip(self):
+        from fixtures import CACHE
+        self.cli("capture", self.source, self.dest)
+        scoped = json.loads((self.dest / "state.json").read_bytes())
+        with closing(sqlite3.connect(self.dest / "state.sqlite")) as src, \
+                closing(sqlite3.connect(self.root / "restore.sqlite")) as dst:
+            src.backup(dst)
+            restored = {(s, k): json.loads(v) for s, k, v in state.rows(dst)}
+        self.assertEqual(restored, self.data)
+        self.assertEqual({(s, k): v for s in scoped for k, v in scoped[s].items()},
+                         {p: v for p, v in self.data.items() if p[1] != CACHE})
+        store = scoped[OWNER]
+        self.assertNotIn("PRIVATE_HALF_WRITTEN", json.dumps(store["prompt-history"]))
+        thread = store["draft-thread-identities-v1"]["draft"]
+        self.assertEqual(store["orbit-message-draft-documents-v1"][thread]["document"],
+                         store["composer-prompt-drafts-v2"]["draft"]["document"])
+        self.assertEqual(store["thread-project-assignments"][thread]["projectId"], "two")
+
+    def test_positive_changes(self):
+        base = state.encode(state.project(state.snapshot(self.source)))
+        edits = [
+            ("prompt-history", {"group": [{"markdown": "changed", "document": {"v": 1}}]}),
+            ("composer-prompt-drafts-v2", {"draft": {"text": "one more character"}}),
+            ("future", {"unique": {"novel": 42}}),
+            ("heartbeat-thread-permissions-by-id", {"thread": {"networkAccess": True}}),
+            ("project-order", ["two", "two", "one"]),
+            ("thread-project-assignments", {"thread": {"projectId": "one"}}),
+        ]
+        for i, (key, value) in enumerate(edits):
+            path = self.root / f"edit{i}"
+            write(path, {**self.data, (OWNER, key): value})
+            self.assertNotEqual(base, state.encode(state.project(state.snapshot(path))))
+
+    def test_unfamiliar_cache_is_visible(self):
+        from fixtures import CACHE
+        for i, (scope, key, level, field, new) in enumerate([
+            (OWNER, CACHE, 0, "draft", "PRIVATE_NEW"),
+            (OWNER, CACHE, 1, "extra", 4),
+            (OWNER, CACHE, 2, "future", True),
+            (OWNER, CACHE, 2, "kind", "unknown"),
+            (OWNER, CACHE, 1, "snippet", {"draft": "PRIVATE_NEW"}),
+            ("global", CACHE, 0, "cachedAt", 2),
+            (OWNER, CACHE[:-1] + "3", 0, "cachedAt", 2),
+        ]):
+            cache = sample()[OWNER, CACHE]
+            entry = cache["hit"]
+            [entry, entry["item"], entry["item"]["payload"]][level][field] = new
+            db = self.root / f"unfamiliar{i}"
+            write(db, {(scope, key): cache})
+            out = self.root / f"out{i}"
+            result = self.cli("capture", db, out)
+            self.assertIn(b"unfamiliar", result.stderr)
+            self.assertEqual(json.loads((out / "state.json").read_bytes())[scope][key], cache)
+
+    def test_credentials_only_in_native_backup(self):
+        data = {("atom", "chatgpt-conversation-resume-tokens-v1"): {"thread": "PRIVATE_RESUME"},
+                ("global", "electron-mac-push-deregistration-token"): "PRIVATE_PUSH",
+                ("global", "future"): [{"apiKey": "PRIVATE_API", "access_token": "PRIVATE_TOKEN",
+                                        "password": "PRIVATE_PASSWORD", "token-count": 17}]}
+        db = self.root / "secrets"
+        write(db, data)
+        self.cli("capture", db, self.dest)
+        raw = (self.dest / "state.json").read_bytes()
+        self.assertNotIn(b"PRIVATE_", raw)
+        self.assertEqual(json.loads(raw)["global"]["future"][0]["token-count"], 17)
+        self.assertEqual({(s, k): json.loads(v) for s, k, v in state.snapshot(self.dest / "state.sqlite")}, data)
+
+    def test_no_cache_header_or_empty_scope(self):
+        from fixtures import CACHE
+        only = [("global", "future", "true")]
+        self.assertEqual(state.project(only),
+                         state.project(only + [(OWNER, CACHE, json.dumps(sample()[OWNER, CACHE]))]))
