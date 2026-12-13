@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent workspace"
+  short_description: "Locate or create retained thread working files"
+  default_prompt: "Use $agent-workspace to locate the original working directory for this thread."

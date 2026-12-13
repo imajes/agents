@@ -21,7 +21,7 @@ Use for prompts like:
 - "commit the changes"
 - "create the commit message"
 
-This skill should be the default commit workflow unless the user explicitly requests a different format. Each push and each history rewrite requires James’s explicit approval for that exact operation.
+This skill should be the default commit workflow unless the user explicitly requests a different format. Each Git or Dolt push needs James’s approval for the exact source revision, remote and destination ref. Local rebases within authorized work have standing approval. Other history rewrites and history-discarding operations require his approval for the exact operation and affected refs or commits.
 
 ## Output requirements
 
@@ -43,11 +43,19 @@ This skill should be the default commit workflow unless the user explicitly requ
 4. Build a grouped bullet body that explains both the change and its purpose.
 5. Commit with clean multiline message (prefer one of the patterns below).
 
+## Preserve concurrent work
+
+Before each commit inspect the selected paths in both the index and the working tree. Review the intended diff again if either changed during the task. Check for generated working directories and for Beads interaction logs in the owning repository. Include the appropriate tracker log and keep working files out of version control.
+
+- With unrelated staged files, use explicit paths and `git -C <repo> commit --only … -- <owned-paths>` only when the complete working-tree content of each named path belongs in that commit. Add new files by name first. This form includes unstaged changes in those paths.
+- For mixed ownership within a file, isolate the intended hunks or coordinate the overlap before committing. Preserve both staged and unstaged versions. Avoid broad staging, stashing or index resets to make the tree appear clean.
+- Verify the resulting commit and compare remaining staged and unstaged changes with the original inventory. Explain any unexpected difference. Before a merge confirm that the source includes the target tip, rebasing within authorized scope if needed.
+
 ## Commit command patterns
 
 Preferred (clean and low noise):
 
-```bash
+```zsh
 git -C <repo> commit -F - <<'MSG'
 feat(scope): concise summary
 
@@ -61,8 +69,8 @@ MSG
 
 Alternative when needed:
 
-```bash
-git -C <repo> commit -m "feat(scope): concise summary" -m "- Area: detail\n- Tests: detail"
+```zsh
+git -C <repo> commit -m "feat(scope): concise summary" -m "- Area: detail" -m "- Tests: detail"
 ```
 
 ## Grouping guidance
