@@ -1,6 +1,29 @@
 """Invented Codex Desktop settings. No captured app data."""
 import json
+import os
+from pathlib import Path
 import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "incubator/codex-state/scripts/state.py"
+
+
+def retained_directory(prefix):
+    workspace = os.environ.get("CODEX_STATE_TEST_ROOT")
+    if not workspace:
+        if not os.environ.get("CODEX_THREAD_ID"):
+            raise unittest.SkipTest("Set CODEX_STATE_TEST_ROOT to a private fixture directory")
+        resolver = ROOT / "skills/workflow/agent-workspace/scripts/workspace.py"
+        workspace = subprocess.check_output(
+            [sys.executable, "-B", resolver, "--root", ROOT, "--name", "codex-state", "--create"],
+            text=True,
+        ).strip()
+    return Path(tempfile.mkdtemp(dir=workspace, prefix=prefix))
+
 
 OWNER = "electron-owner-atoms:" + "a" * 64
 CACHE = "chatgpt-search-results-v2"

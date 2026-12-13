@@ -1,18 +1,18 @@
 import os
-from pathlib import Path
 import shlex
 import subprocess
 import sys
-import tempfile
 import unittest
 
-from fixtures import OWNER, sample, write
-from test_state import SCRIPT
+if __package__:
+    from .fixtures import CACHE, OWNER, SCRIPT, retained_directory, sample, write
+else:
+    from fixtures import CACHE, OWNER, SCRIPT, retained_directory, sample, write
 
 
 class GitTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(dir=os.environ["CODEX_STATE_TEST_ROOT"], prefix="git space "))
+        self.root = retained_directory("git space ")
         self.path = self.root / "Desktop state.sqlite"
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
                         TMPDIR=str(self.root), SQLITE_TMPDIR=str(self.root))
@@ -47,7 +47,6 @@ class GitTest(unittest.TestCase):
         return self.git("diff", "--textconv", "-U0", *args, "--", self.path.name)
 
     def test_textconv(self):
-        from fixtures import CACHE
         self.data[OWNER, CACHE] = sample(2)[OWNER, CACHE]
         self.save(2, self.data)
         self.assertEqual(self.diff(), b"")

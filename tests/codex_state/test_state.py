@@ -1,23 +1,23 @@
 import json
-import os
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
-import tempfile
 import unittest
 from contextlib import closing
 
-from fixtures import OWNER, sample, write
+if __package__:
+    from .fixtures import CACHE, OWNER, SCRIPT, retained_directory, sample, write
+else:
+    from fixtures import CACHE, OWNER, SCRIPT, retained_directory, sample, write
 
-SCRIPT = Path(__file__).resolve().parents[2] / "incubator/codex-state/scripts/state.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import storage as state
 
 
 class StateTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(dir=os.environ["CODEX_STATE_TEST_ROOT"], prefix="state test "))
+        self.root = retained_directory("state test ")
         self.source = self.root / "original #?.sqlite"
         self.dest = self.root / "private capture"
         self.data = sample()
@@ -101,7 +101,6 @@ class StateTest(unittest.TestCase):
         self.assertEqual(state.encode(state.parse(raw), pretty=False), raw)
 
     def test_cache_only(self):
-        from fixtures import CACHE
         self.cli("capture", self.source, self.dest)
         other = self.root / "new.sqlite"
         write(other, dict(reversed(list(sample(2).items()))))
@@ -113,7 +112,6 @@ class StateTest(unittest.TestCase):
                             (self.root / "other/state.sqlite").read_bytes())
 
     def test_authored_and_organization_round_trip(self):
-        from fixtures import CACHE
         self.cli("capture", self.source, self.dest)
         scoped = json.loads((self.dest / "state.json").read_bytes())
         with closing(sqlite3.connect(self.dest / "state.sqlite")) as src, \
@@ -146,7 +144,6 @@ class StateTest(unittest.TestCase):
             self.assertNotEqual(base, state.encode(state.project(state.snapshot(path))))
 
     def test_unfamiliar_cache_is_visible(self):
-        from fixtures import CACHE
         for i, (scope, key, level, field, new) in enumerate([
             (OWNER, CACHE, 0, "draft", "PRIVATE_NEW"),
             (OWNER, CACHE, 1, "extra", 4),
@@ -180,7 +177,6 @@ class StateTest(unittest.TestCase):
         self.assertEqual({(s, k): json.loads(v) for s, k, v in state.snapshot(self.dest / "state.sqlite")}, data)
 
     def test_no_cache_header_or_empty_scope(self):
-        from fixtures import CACHE
         only = [("global", "future", "true")]
         self.assertEqual(state.project(only),
                          state.project(only + [(OWNER, CACHE, json.dumps(sample()[OWNER, CACHE]))]))
