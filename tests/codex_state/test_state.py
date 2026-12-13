@@ -82,6 +82,7 @@ class StateTest(unittest.TestCase):
             writer.rollback()
             writer.execute("INSERT INTO settings VALUES('atom','later','true')")
             writer.commit()
+        self.assertEqual({p.name for p in self.dest.iterdir()}, {"state.json", "state.sqlite"})
         backup = self.dest / "state.sqlite"
         with closing(sqlite3.connect(backup.as_uri() + "?mode=ro", uri=True)) as src, \
                 closing(sqlite3.connect(self.root / "restored.sqlite")) as restored:
@@ -183,3 +184,72 @@ class StateTest(unittest.TestCase):
         only = [("global", "future", "true")]
         self.assertEqual(state.project(only),
                          state.project(only + [(OWNER, CACHE, json.dumps(sample()[OWNER, CACHE]))]))
+
+    def test_offline_summary(self):
+        self.cli("capture", self.source, self.dest)
+        other = self.root / "current"
+        self.data[OWNER, "prompt-history"]["group"][0]["markdown"] = "PRIVATE_NEW"
+        self.data[OWNER, "thread-project-assignments"]["thread"]["PRIVATE_PROPERTY"] = 1
+        self.data[OWNER, "heartbeat-thread-permissions-by-id"]["thread"]["networkAccess"] = True
+        self.data[OWNER, "project-order"] = ["two", "two", "one"]
+        self.data[OWNER, "manually-named-thread:PRIVATE_ID"] = "PRIVATE_TITLE"
+        self.data["PRIVATE_SCOPE", "PRIVATE_SECRET"] = {"PRIVATE_KEY": "PRIVATE_TOKEN"}
+        self.data["global", "theme"] = "light"
+        self.data["atom", "future-option"] = 1
+        write(other, self.data)
+        self.cli("capture", other, self.root / "after")
+        inputs = [self.source, other, self.dest / "state.json", self.root / "after/state.json"]
+        original = [p.read_bytes() for p in inputs]
+        result = self.cli("summary", *inputs[:2])
+        self.assertEqual(result.stdout, self.cli("summary", *inputs[2:]).stdout)
+        self.assertEqual(result.stderr, b"")
+        for label in (b"manually-named-thread", b"prompt-history", b"entry shape changed", b"reordered", b"dark -> light",
+                      b"networkAccess=disabled -> networkAccess=enabled", b"value type changed"):
+            self.assertIn(label, result.stdout)
+        self.assertEqual([p.read_bytes() for p in inputs], original)
+        bad = self.root / "bad"
+        for content in (b'{"PRIVATE_KEY":[]}', b"PRIVATE_CORRUPT", b'{"a":{},"a":{}}'):
+            bad.write_bytes(content)
+            result = self.cli("summary", inputs[0], bad, ok=False)
+            self.assertEqual(result.stdout, b"")
+            self.assertTrue(result.stderr)
+
+    def test_quiet_and_type_sensitive(self):
+        other = self.root / "other"
+        write(other, sample(2))
+        result = self.cli("summary", self.source, other)
+        self.assertEqual(result.stdout + result.stderr, b"")
+        self.cli("capture", self.source, self.dest)
+        result = self.cli("summary", self.source, self.dest / "state.json")
+        self.assertEqual(result.stdout + result.stderr, b"")
+        previous = None
+        for i, value in enumerate(["1", "true", "null", "1.0", '"1"']):
+            test = self.root / f"typed{i}"
+            test.write_text('{"global":{"flag":' + value + '}}')
+            missing = self.root / "absent"
+            missing.write_text('{"global":{}}')
+            self.assertIn(b"+1 -0 ~0", self.cli("summary", missing, test).stdout)
+            if previous:
+                self.assertIn(b"+0 -0 ~1", self.cli("summary", previous, test).stdout)
+            previous = test
+
+    def test_abrupt_writer_exit(self):
+        code = """
+import os, sqlite3, sys, json
+db = sqlite3.connect(sys.argv[1])
+db.execute("PRAGMA journal_mode=WAL")
+db.execute("PRAGMA wal_autocheckpoint=0")
+db.execute("UPDATE settings SET value=? WHERE key='composer-prompt-drafts-v2'",
+           (json.dumps({"draft": {"text": "persisted"}}),))
+db.commit()
+db.execute("UPDATE settings SET value=? WHERE key='composer-prompt-drafts-v2'",
+           (json.dumps({"draft": {"text": "never committed"}}),))
+editor = "never sent to SQLite"
+os._exit(0)
+"""
+        subprocess.run([sys.executable, "-B", "-c", code, self.source], check=True, timeout=10)
+        self.assertGreater(Path(str(self.source) + "-wal").stat().st_size, 0)
+        self.cli("capture", self.source, self.dest)
+        data = json.loads((self.dest / "state.json").read_bytes())
+        self.assertEqual(data[OWNER]["composer-prompt-drafts-v2"], {"draft": {"text": "persisted"}})
+        self.assertEqual(self.cli("summary", self.dest / "state.sqlite", self.dest / "state.json").stdout, b"")

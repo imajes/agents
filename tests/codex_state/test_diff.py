@@ -71,3 +71,16 @@ class GitTest(unittest.TestCase):
         for label in (b"networkAccess=enabled", b"networkAccess=disabled", b"prompt-history",
                       b"composer-prompt-drafts-v2", b"other-settings-"):
             self.assertIn(label, patch)
+
+    def test_summary_preserves_partial_index_and_needs_no_external_tools(self):
+        self.data["global", "theme"] = "light"
+        self.save(2, self.data)
+        self.git("add", "--", self.path.name)
+        self.data["global", "theme"] = "system"
+        self.save(3, self.data)
+        before = self.git("ls-files", "--stage"), self.path.read_bytes(), self.git("rev-parse", "HEAD")
+        result = subprocess.run([sys.executable, "-B", SCRIPT, "summary", self.path, self.path],
+                                env=dict(self.env, PATH=""), cwd=self.root, capture_output=True, timeout=10)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
+        self.assertEqual(before, (self.git("ls-files", "--stage"), self.path.read_bytes(),
+                                  self.git("rev-parse", "HEAD")))

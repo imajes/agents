@@ -5,8 +5,19 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from storage import InvalidState, capture, project, snapshot
-from review import render
+from storage import InvalidState, capture, parse, project, snapshot
+from review import render, summary
+
+
+def load(path):
+    with path.open("rb") as stream:
+        if stream.read(16) == b"SQLite format 3\x00":
+            return project(snapshot(path))
+        stream.seek(0)
+        data = parse(stream.read().decode("utf-8"))
+    if not isinstance(data, dict) or not all(isinstance(group, dict) for group in data.values()):
+        raise InvalidState("expected a scoped JSON export or SQLite snapshot")
+    return data
 
 
 def main():
@@ -17,10 +28,15 @@ def main():
     save.add_argument("destination", type=Path)
     convert = commands.add_parser("textconv", help="render a content-minimized Git view of a SQLite path")
     convert.add_argument("source", type=Path)
+    compare = commands.add_parser("summary", help="compare two SQLite snapshots or scoped JSON exports offline")
+    compare.add_argument("before", type=Path)
+    compare.add_argument("after", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "capture":
             capture(args.source, args.destination.absolute())
+        elif args.command == "summary":
+            sys.stdout.write(summary(load(args.before), load(args.after)))
         else:
             sys.stdout.write(render(project(snapshot(args.source))))
     except InvalidState as error:

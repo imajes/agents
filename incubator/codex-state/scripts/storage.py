@@ -42,11 +42,11 @@ def encode(value, depth=0, *, pretty=True):
     space = ": " if pretty else ":"
     if isinstance(value, dict):
         left, right = "{", "}"
-        items = (json.dumps(k, ensure_ascii=False) + space + encode(value[k], depth+1, pretty=pretty)
+        items = (json.dumps(k, ensure_ascii=False) + space + encode(value[k], depth + 1, pretty=pretty)
                  for k in sorted(value))
     else:
         left, right = "[", "]"
-        items = (encode(v, depth+1, pretty=pretty) for v in value)
+        items = (encode(v, depth + 1, pretty=pretty) for v in value)
     return left + child + ("," + child).join(items) + indent + right
 
 
@@ -137,7 +137,9 @@ def capture(source, destination):
     pending = destination / "pending.sqlite"
     pending.touch(mode=0o600, exist_ok=False)
     records = snapshot(source, pending)
-    with closing(sqlite3.connect(pending.as_uri() + "?mode=ro", uri=True)) as db:
+    # Only the just-closed, isolated backup is immutable. Verify that its main
+    # file alone contains every row, without opening or creating WAL sidecars.
+    with closing(sqlite3.connect(pending.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
         checked(db)
         validate_schema(db)
         if rows(db) != records:
