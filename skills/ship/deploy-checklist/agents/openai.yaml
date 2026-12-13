@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Checklist"
+  short_description: "Prepare or verify a scoped deployment"
+  default_prompt: "Use $deploy-checklist to assess rollout readiness for this service."
