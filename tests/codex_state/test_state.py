@@ -82,7 +82,7 @@ class StateTest(unittest.TestCase):
             writer.rollback()
             writer.execute("INSERT INTO settings VALUES('atom','later','true')")
             writer.commit()
-        self.assertEqual({p.name for p in self.dest.iterdir()}, {"state.json", "state.sqlite"})
+        self.assertEqual({p.name for p in self.dest.iterdir()}, {"state.json", "state.sqlite", "state.sqlite.schema.sql"})
         backup = self.dest / "state.sqlite"
         with closing(sqlite3.connect(backup.as_uri() + "?mode=ro", uri=True)) as src, \
                 closing(sqlite3.connect(self.root / "restored.sqlite")) as restored:

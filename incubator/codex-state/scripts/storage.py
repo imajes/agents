@@ -5,9 +5,10 @@ import json
 import sqlite3
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
+from schema_sql import schema_sql
 from policy import Number, credential, recognized_cache
 
 
@@ -76,26 +77,36 @@ def rows(db):
     return db.execute("SELECT scope,key,value FROM settings ORDER BY scope,key").fetchall()
 
 
-def snapshot(source, target=None):
-    """Pin one read transaction including committed WAL pages. Never open the source writable."""
-    deadline = time.monotonic() + 15
+@contextmanager
+def pinned(source):
+    """Hold one committed view, including WAL pages, through verification."""
+    uri = source.resolve(strict=True).as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=3)) as src:
+        src.execute("PRAGMA query_only=ON")
+        src.execute("PRAGMA trusted_schema=OFF")
+        src.execute("PRAGMA temp_store=MEMORY")
+        src.execute("BEGIN")
+        src.execute("SELECT count(*) FROM sqlite_schema").fetchone()
+        yield src
+
+
+def copy_database(src, dst, timeout=15):
+    deadline = time.monotonic() + timeout
 
     def limit(status, remaining, total):
         if status != sqlite3.SQLITE_DONE and time.monotonic() > deadline:
             raise InvalidState("SQLite backup timed out")
 
-    uri = source.resolve(strict=True).as_uri() + "?mode=ro"
-    with closing(sqlite3.connect(uri, uri=True, timeout=3)) as src, \
-            closing(sqlite3.connect(target or ":memory:")) as dst:
-        src.execute("PRAGMA query_only=ON")
-        src.execute("PRAGMA trusted_schema=OFF")
-        src.execute("PRAGMA temp_store=MEMORY")
-        src.execute("BEGIN")
-        original = schema(src)
-        src.backup(dst, pages=256, progress=limit)
-        checked(dst)
-        if schema(dst) != original:
-            raise InvalidState("backup metadata mismatch")
+    original = schema(src)
+    src.backup(dst, pages=256, progress=limit)
+    checked(dst)
+    if schema(dst) != original:
+        raise InvalidState("backup metadata mismatch")
+
+
+def snapshot(source, target=None):
+    with pinned(source) as src, closing(sqlite3.connect(target or ":memory:")) as dst:
+        copy_database(src, dst)
         validate_schema(dst)
         result = rows(dst)
         if rows(src) != result:
@@ -144,7 +155,11 @@ def capture(source, destination):
         validate_schema(db)
         if rows(db) != records:
             raise InvalidState("reopened backup differs")
+        ddl = schema_sql(db)
     pending.rename(destination / "state.sqlite")
+    side = destination / "state.sqlite.schema.sql"
+    side.touch(mode=0o600, exist_ok=False)
+    side.write_bytes(ddl)
     data = (encode(project(records)) + "\n").encode("utf-8")
     text = destination / "pending.json"
     text.touch(mode=0o600, exist_ok=False)

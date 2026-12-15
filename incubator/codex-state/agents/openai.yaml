@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Desktop State"
-  short_description: "Back up and compare Codex Desktop SQLite settings"
+  short_description: "Back up and compare Codex Desktop and runtime state"
   default_prompt: "Use $codex-state to compare two Codex Desktop state snapshots privately."
