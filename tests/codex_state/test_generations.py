@@ -107,3 +107,40 @@ class Generations(unittest.TestCase):
             paths = list(executor.map(lambda _: g.bundle(self.home, self.out), range(2)))
         self.assertNotEqual(*paths)
         self.assertEqual(self.cli("compare", *paths), "")
+
+    def test_split_catalog_preserves_both_and_compares_by_source(self):
+        first = g.bundle(self.home, self.out)
+        second_source = self.home / "sqlite/codex.db"
+        with closing(sqlite3.connect(second_source)) as db:
+            db.executescript("CREATE TABLE other(k); INSERT INTO other VALUES(42);")
+        second = self.out / self.cli("bundle", self.home, self.out).strip()
+        self.assertEqual(set(g.verified(second)), set(g.SPLIT))
+        self.assertEqual(self.cli("compare", first, second), "sqlite/codex.db added in newer capture\n")
+        with closing(sqlite3.connect((second / "service_sqlite.sqlite").as_uri() +
+                                     "?immutable=1", uri=True)) as db:
+            self.assertEqual(db.execute("SELECT k FROM other").fetchall(), [(42,)])
+        manifest = second / "manifest.json"
+        meta = json.loads(manifest.read_bytes())
+        self.assertEqual(meta["sources"], g.SPLIT)
+        meta["sources"]["service_sqlite"] = "../private.sqlite"
+        manifest.write_text(json.dumps(meta))
+        self.cli("verify", second, ok=False)
+
+    def test_original_path_and_version_one_generation(self):
+        self.service.rename(self.home / "sqlite/codex.db")
+        original = g.bundle(self.home, self.out)
+        manifest = original / "manifest.json"
+        meta = json.loads(manifest.read_bytes())
+        self.assertEqual(meta.pop("sources"), g.LEGACY)
+        meta["version"] = 1
+        manifest.write_text(json.dumps(meta))
+        self.cli("verify", original)
+        self.assertEqual(self.cli("compare", original, g.bundle(self.home, self.out)), "")
+        with closing(sqlite3.connect(self.service)) as db:
+            db.execute("CREATE TABLE moved(k)")
+        split = g.bundle(self.home, self.out)
+        self.assertEqual(self.cli("compare", original, split), "db/codex.db added in newer capture\n")
+
+    def test_alias_captured_once(self):
+        (self.home / "sqlite/codex.db").symlink_to(self.service)
+        self.assertEqual(set(g.verified(g.bundle(self.home, self.out))), set(g.STORES))

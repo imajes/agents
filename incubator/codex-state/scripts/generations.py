@@ -1,10 +1,11 @@
-"""Private, all-or-nothing publication of three independent SQLite snapshots."""
+"""Private, all-or-nothing publication of independent SQLite snapshots."""
 from contextlib import ExitStack, closing
 from datetime import datetime, timezone
 import hashlib
 import json
 import sqlite3
 import struct
+import sys
 from uuid import uuid4
 
 from review import summary
@@ -13,7 +14,19 @@ from storage import (InvalidState, checked, copy_database, encode, pinned, proje
                      rows, validate_schema)
 
 STORES = {"desktop": ".codex-global-state.sqlite", "runtime": "db/state_5.sqlite",
-          "service": "sqlite/codex.db"}
+          "service": "db/codex.db"}
+LEGACY = {**STORES, "service": "sqlite/codex.db"}
+SPLIT = {**STORES, "service_sqlite": LEGACY["service"]}
+
+
+def inventory(home):
+    primary = home / STORES["service"]
+    other = home / LEGACY["service"]
+    if not primary.exists() and not primary.is_symlink():
+        return LEGACY
+    if other.exists() and not primary.samefile(other):
+        return SPLIT
+    return STORES
 
 
 def stamp():
@@ -96,10 +109,13 @@ def bundle(home, parent):
     generation = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex
     staging = parent / (".pending-" + generation)
     staging.mkdir(mode=0o700)
+    sources = inventory(home)
+    if sources == SPLIT:
+        print("codex-state: distinct db/codex.db and sqlite/codex.db detected, capturing both", file=sys.stderr)
     pins = {}
     with ExitStack() as stack:
         views = {}
-        for label, relative in STORES.items():
+        for label, relative in sources.items():
             source = home / relative
             if source.resolve(strict=True) != source or not source.is_file():
                 raise InvalidState("expected regular operational databases")
@@ -108,8 +124,11 @@ def bundle(home, parent):
             pins[label] = [start, stamp()]
         for label, source in views.items():
             save_store(label, source, staging)
+    if inventory(home) != sources:
+        raise InvalidState("service database layout changed during capture")
     files = {path.name: file_hash(path) for path in staging.iterdir()}
-    manifest = dict(version=1, generation=generation, read_windows_utc=pins, sha256=files)
+    manifest = dict(version=2, generation=generation, sources=sources,
+                    read_windows_utc=pins, sha256=files)
     write(staging / "manifest.json", (encode(manifest) + "\n").encode())
     final = parent / generation
     if final.exists() or final.is_symlink():
@@ -121,9 +140,15 @@ def bundle(home, parent):
 def verified(directory):
     directory = directory.resolve(strict=True)
     manifest = json.loads((directory / "manifest.json").read_bytes())
-    names = {"desktop.json"} | {label + suffix for label in STORES
+    if not isinstance(manifest, dict) or manifest.get("version") not in (1, 2):
+        raise InvalidState("unsupported generation")
+    sources = LEGACY if manifest["version"] == 1 else manifest.get("sources")
+    if sources not in (LEGACY, STORES, SPLIT):
+        raise InvalidState("unknown database layout")
+    names = {"desktop.json"} | {label + suffix for label in sources
                                 for suffix in (".sqlite", ".sqlite.schema.sql")}
-    if (not isinstance(manifest, dict) or manifest.get("version") != 1
+    if (not isinstance(manifest.get("read_windows_utc"), dict)
+            or set(manifest["read_windows_utc"]) != set(sources)
             or manifest.get("generation") != directory.name
             or not isinstance(manifest.get("sha256"), dict)
             or set(manifest["sha256"]) != names
@@ -134,7 +159,7 @@ def verified(directory):
         if path.is_symlink() or not path.is_file() or file_hash(path) != manifest["sha256"][name]:
             raise InvalidState("generation checksum mismatch")
     data = {}
-    for label in STORES:
+    for label in sources:
         target = directory / (label + ".sqlite")
         with closing(sqlite3.connect(target.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
             checked(db)
@@ -145,14 +170,21 @@ def verified(directory):
                 contents = project(contents)
                 if (encode(contents) + "\n").encode() != (directory / "desktop.json").read_bytes():
                     raise InvalidState("scoped settings mismatch")
-            data[label] = (ddl, contents)
+            # The old three-store format called sqlite/codex.db "service".
+            # Compare by actual path across migrations and split layouts.
+            key = "service_sqlite" if sources[label] == LEGACY["service"] else label
+            data[key] = (ddl, contents)
     return data
 
 
 def compare(before, after):
     old, new = verified(before), verified(after)
     lines = []
-    for label in STORES:
+    for label in sorted(old.keys() | new.keys()):
+        if label not in old or label not in new:
+            action = "added" if label in new else "absent"
+            lines.append(f"{SPLIT[label]} {action} in newer capture\n")
+            continue
         ddl, left = old[label]
         updated, right = new[label]
         if ddl != updated:
