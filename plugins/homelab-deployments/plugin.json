@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "homelab-deployments",
+  "version": "1.0.0",
+  "description": "Prepare, review and verify lab services using the foxes.mn catalog, Komodo and the operator’s approval process.",
+  "author": {
+    "name": "James"
+  },
+  "keywords": [
+    "homelab",
+    "komodo",
+    "compose",
+    "gatus",
+    "foxes.mn"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Homelab Deployments",
+        "shortDescription": "Plan and verify service deployments in the foxes.mn lab.",
+        "longDescription": "Start from an application project or the lab checkout. Follow the service catalog through Compose, private inputs, networks, DNS, health, Komodo, verification and recovery. Includes separate workflows for retirement and linked checkouts.",
+        "developerName": "James",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Plan a new service for my homelab.",
+          "Check which deployment steps remain for this service.",
+          "Review a Komodo release and prepare the rollback brief."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab Compose"
+  short_description: "Prepare one service and its catalog entry"

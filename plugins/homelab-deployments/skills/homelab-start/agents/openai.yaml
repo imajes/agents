@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab deployments"
+  short_description: "Start or resume a lab deployment safely"

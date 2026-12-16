@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab networking"
+  short_description: "Trace service connections and direct ports"

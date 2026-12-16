@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab worktrees"
+  short_description: "Review linked checkouts and unique work"

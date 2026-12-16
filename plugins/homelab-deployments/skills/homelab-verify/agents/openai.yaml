@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab verification"
+  short_description: "Check behavior and plan a recoverable return"

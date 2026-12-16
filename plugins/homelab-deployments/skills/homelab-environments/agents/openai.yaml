@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab 1Password"
+  short_description: "Check secret ownership and environment generations"
