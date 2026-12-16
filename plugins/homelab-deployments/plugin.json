@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "homelab-deployments",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prepare, review and verify lab services using the foxes.mn catalog, Komodo and the operator’s approval process.",
   "author": {
     "name": "James"

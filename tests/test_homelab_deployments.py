@@ -55,6 +55,22 @@ class DeploymentPlugin(unittest.TestCase):
                     self.assertIn("read-only review", body)
                     self.assertIn("grants no", body)
 
+    def test_operation_scope_and_reuse(self):
+        def guide(step):
+            return (PACKAGE / f"skills/homelab-{step}/SKILL.md").read_text()
+
+        for step in ("start", "release", "verify"):
+            self.assertNotIn("before each interruption", guide(step))
+            self.assertNotIn("needs its own approval", guide(step))
+        start, release = guide("release").split("**New or changed release.**")
+        self.assertIn("Komodo Start", start)
+        self.assertIn("holds", start)
+        self.assertNotIn("just release-plan", start)
+        self.assertIn("Ask James once", release)
+        self.assertIn("uncovered scope", release)
+        self.assertIn("reuse the release preview", guide("verify"))
+        self.assertIn("Stop on failed recovery", guide("verify"))
+
     def test_checkout_contract(self):
         if not (LAB / "justfile").is_file():
             self.skipTest("Point HOMELAB_CHECKOUT at docker.foxes.mn to check the integration")
