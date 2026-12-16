@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project MCP"
+  short_description: "Manage MCP access for a single Codex project"
