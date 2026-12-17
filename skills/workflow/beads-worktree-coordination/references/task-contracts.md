@@ -41,7 +41,7 @@ Handoff requirements:
 
 Authority:
   Commit: <allowed or not allowed>
-  Git: <task branch, PR base and merge review under ~/.codex/AGENTS.md>
+  Git: <task branch, PR base and merge review under $git-conventions>
   Dolt pull/push: <allowed or coordinator-only>
   Close bead: <worker or integrator>
 ```

@@ -12,7 +12,7 @@ Use one shared Beads workspace as the coordination plane and one isolated Git br
 1. Read the active user, repository, and orchestrator instructions.
 2. Run `bd prime` before implementation when a Beads workspace resolves.
 3. Preserve unrelated dirty or untracked files.
-4. Follow the **Git and decisions** section of `~/.codex/AGENTS.md` for task branches, attribution, publication, merge cards and cleanup. A task PR and its Bead suffice for independent work. Use shared coordination only for actual overlap.
+4. Follow `$git-conventions` for task branches, attribution, publication, merge cards and cleanup. A task PR and its Bead suffice for independent work. Use shared coordination only for actual overlap.
 5. Use Beads for durable task tracking. Do not create a Markdown TODO list as a parallel source of truth.
 
 If Beads is not initialized, do not run `bd init` merely because this skill triggered. Initialize only when the user or repository workflow authorizes it.
@@ -36,7 +36,7 @@ Keep all of these true:
 
 Resolve the repository and inspect both control planes before mutation:
 
-```bash
+```zsh
 bd -C REPO prime
 bd -C REPO where
 bd -C REPO context --json
@@ -49,7 +49,7 @@ If `bd context` is unavailable, use `bd where`, `bd info`, and `bd --version`.
 
 For every linked worktree, run:
 
-```bash
+```zsh
 bd -C WORKTREE where
 bd -C WORKTREE context --json
 git -C WORKTREE status --short --branch
@@ -81,7 +81,7 @@ Read `references/conflict-and-recovery.md` before selecting or migrating a backe
 
 Give every active agent a unique stable actor identity, such as `codex/BEAD-ID` or `integrator/SESSION`:
 
-```bash
+```zsh
 export BEADS_ACTOR="codex/BEAD-ID"
 ```
 
@@ -89,14 +89,14 @@ Do not include secrets, host tokens, or personal credentials in actor names, iss
 
 Inspect and atomically claim the issue before editing:
 
-```bash
+```zsh
 bd -C REPO show BEAD-ID
 bd -C REPO update BEAD-ID --claim
 ```
 
 When agents self-select from a shared ready queue:
 
-```bash
+```zsh
 bd -C REPO ready --claim --json
 ```
 
@@ -108,17 +108,17 @@ Store the task contract in Beads before fan-out. It must define outcome, accepta
 
 Use `$git-manage-worktrees` for physical worktree operations. Required conventions:
 
-- Use the runtime’s managed worktree path when specified. Otherwise use ignored `REPO/.worktrees/` paths.
-- Use `git -C REPO ...` for Git operations.
+- Create worktrees in the repository’s ignored `<repo>/.worktrees/` directory. Record the actual working path in the Bead.
+- Use plain Git in the verified working directory. Use `git -C` to select another directory.
 - Name branches and folders with the bead ID, for example `codex/BEAD-ID-slug` and `.worktrees/BEAD-ID-slug`.
 - Create from an explicit, current base revision.
 - Do not use `--force` to bypass a checked-out branch or conflicting path.
 
 Example:
 
-```bash
+```zsh
 git -C REPO fetch origin
-git -C REPO worktree add -b "codex/BEAD-ID-slug" "REPO/.worktrees/BEAD-ID-slug" "origin/BASE"
+git -C REPO worktree add -b "codex/BEAD-ID-slug" ".worktrees/BEAD-ID-slug" "origin/BASE"
 ```
 
 Remote fetch is optional and requires authority. If not authorized, create from the locally approved base and report its exact commit.
@@ -148,7 +148,7 @@ Sibling worktrees see the same local Beads state immediately. Treat remote synch
 
 Code and tracker sync are separate operations:
 
-```bash
+```zsh
 git -C REPO push origin HEAD:refs/heads/TASK_BRANCH
 bd -C REPO dolt push
 ```
@@ -157,7 +157,7 @@ Do not substitute Git merge, Git push, JSONL import, or branch checkout for `bd 
 
 In server mode, auto-commit may be off. At an authorized synchronization boundary, the coordinator may need:
 
-```bash
+```zsh
 bd -C REPO vc commit -m "coordination checkpoint"
 bd -C REPO dolt push
 ```
@@ -168,19 +168,19 @@ Workers must record branch, head commit, changed paths, tests, acceptance status
 
 Mark work ready for review according to repository convention, for example:
 
-```bash
+```zsh
 bd -C REPO update BEAD-ID --add-label needs-review
 ```
 
 Ask James for the merge decision before substantive integration. Independent PRs need no coordinator or merge slot. For actual shared conflicts, the integrator can serialize resolution with a merge slot:
 
-```bash
+```zsh
 bd -C REPO merge-slot acquire --holder "integrator/SESSION"
 ```
 
 While holding it, integrate one change set at a time, run the required gates, record the integration result, and close only completed beads. Release the slot even when integration fails:
 
-```bash
+```zsh
 bd -C REPO merge-slot release --holder "integrator/SESSION"
 ```
 
@@ -188,7 +188,7 @@ bd -C REPO merge-slot release --holder "integrator/SESSION"
 
 After compaction, restart, or handoff, recover durable context before editing:
 
-```bash
+```zsh
 bd -C REPO prime
 bd -C REPO list --assignee "$BEADS_ACTOR" --status in_progress
 bd -C REPO show BEAD-ID
@@ -217,7 +217,7 @@ Before removal, verify the branch is integrated or preserved, the worktree is cl
 
 Prefer Beads' checked removal when available:
 
-```bash
+```zsh
 bd -C REPO worktree list
 bd -C REPO worktree remove WORKTREE-NAME
 git -C REPO worktree prune

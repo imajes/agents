@@ -30,8 +30,13 @@
 
 ## Case 6: "Commit this"
 
-- Primary: `git-commit-conventionally`
-- Why: commit requests should default to Conventional Commit formatting and `git -C /path/to/repo` command prefixes.
+- Primary: `git-conventions`
+- Why: one guide covers signed Conventional Commits, attribution and safe integration. Use plain Git in a verified working directory and `git -C` when targeting another.
+
+## Case 7: “Publish this branch and open a PR”
+
+- Primary: `git-conventions`
+- Check the destination and outgoing work. Publication and the later merge have different approval rules.
 
 ## Misrouting recovery
 

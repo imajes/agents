@@ -70,7 +70,7 @@ Never assume a spawned agent has a separate checkout. In shared-filesystem agent
 - Keep code, tests, and generated changes scoped to the same contract.
 - Run the narrowest meaningful validation, then the required task-level gates.
 - Do not pull Beads remotely just to see sibling updates; a shared local workspace already contains them.
-- Make focused local commits and follow the **Git and decisions** section of `~/.codex/AGENTS.md`. Log the PR and merge decision. Keep issue closure and Dolt sync distinct.
+- Make focused local commits and follow `$git-conventions`. Log the PR and merge decision. Keep issue closure and Dolt sync distinct.
 
 ### Handoff
 
