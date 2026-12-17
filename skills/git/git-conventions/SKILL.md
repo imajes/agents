@@ -18,7 +18,7 @@ metadata:
 
 - Make focused [Conventional Commits](references/conventional-commit-guide.md). Explain the change and why it matters. Use the configured author and signing identity. Sign every commit, including audit records.
 - Inspect the intended diff. Stage only owned paths or hunks. Check the index before committing. Preserve unrelated staged and unstaged work. Use `--only -- <paths>` only if the **entire working copy** of each named path belongs in this commit.
-- Write the subject, body and trailers as one message. A quoted delimiter keeps Markdown and shell characters literal. Replace the example with actual task details.
+- Write the subject, body and trailers as one message. A quoted delimiter keeps Markdown and shell characters literal. The example below uses fictional project, thread and issue data. Replace them with verified values.
 
 ```zsh
 git commit -S -F - <<'COMMIT'
@@ -27,15 +27,25 @@ fix(catalog): keep paused services out of the release set
 - Honor the operator hold when selecting a group.
 - Cover a mixed group with the release preview test.
 
-X-Assisted-by: OpenAI Codex (primary agent)
-X-Project: catalog
-X-Task: Honor service holds — codex://threads/<full-thread-id>
-X-Bead: <issue-id>
+X-Assisted-by: OpenAI Codex [agent=/root] [model=gpt-6.3-astra] [effort=persistent]
+X-Project: Home library
+X-Task: Honor service holds — codex://threads/00000000-0000-7000-8000-000000000001
+X-Bead: library-holds
 COMMIT
 ```
 
-- Include one attribution block per agent-created commit. Identify the agent or delegated role and use a readable task name plus the real thread link. Omit the project when absent. Use a short, non-sensitive task reference for public history and keep private links in the Bead. Never invent identifiers or include private inputs. Preserve attribution through integration.
-- Check the resulting commit and `git status` before handoff. Finish with all task changes committed and account for any unrelated work left in place.
+### Attribution
+
+Use one trailer block per agent-created commit, including audit commits. Preserve it through integration.
+
+- **X-Assisted-by** — Use the contributing agent’s assigned name or runtime path, the model ID and the reasoning effort for the current turn. Keep each value in its own labeled pair of square brackets. Use `unknown` for unavailable values. Never substitute a generic role or a configured default.
+- **X-Project** — Match the active thread’s project ID to its Codex project label. Use that label across repositories. Omit the trailer when the thread has no associated project.
+- **X-Task** — Use the actual thread title and `codex://threads/` followed by the full thread ID. For public history, use the last eight characters as a short reference and keep the full link in the Bead. Keep private titles and project labels out of public history.
+- **X-Bead** — Use the owning issue ID for the change. A single thread can work across several repositories and trackers.
+
+Read the current thread metadata once and reuse it while it remains current. Refresh it after a handoff or a model, effort or project change.
+
+Check the resulting commit and `git status` before handoff. Finish with all task changes committed and account for any unrelated work left in place.
 
 ## Publish the branch
 
