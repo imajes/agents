@@ -28,7 +28,7 @@ Pass each worker all of the following:
 - outcome and acceptance criteria;
 - required tests;
 - known sibling tasks and shared hotspots;
-- commit, push, sync, and close authority;
+- checkpoint scope, PR destination, merge decision and separate Dolt authority,
 - required handoff format.
 
 Never assume a spawned agent has a separate checkout. In shared-filesystem agent systems, the parent must either give the worker an isolated worktree or enforce disjoint file ownership.
@@ -70,7 +70,7 @@ Never assume a spawned agent has a separate checkout. In shared-filesystem agent
 - Keep code, tests, and generated changes scoped to the same contract.
 - Run the narrowest meaningful validation, then the required task-level gates.
 - Do not pull Beads remotely just to see sibling updates; a shared local workspace already contains them.
-- Do not commit, push, close, or sync unless the dispatch contract grants that authority.
+- Make focused local commits and follow the **Git and decisions** section of `~/.codex/AGENTS.md`. Log the PR and merge decision. Keep issue closure and Dolt sync distinct.
 
 ### Handoff
 

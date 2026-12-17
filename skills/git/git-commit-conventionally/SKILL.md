@@ -21,7 +21,7 @@ Use for prompts like:
 - "commit the changes"
 - "create the commit message"
 
-This skill should be the default commit workflow unless the user explicitly requests a different format.
+Work on a task branch. Follow the **Git and decisions** section of `~/.codex/AGENTS.md` for publication, review and integration. Keep the configured author, email and signing identity. Include the trailer `Assisted-by: OpenAI Codex` once on every Codex-created commit.
 
 ## Output requirements
 
@@ -48,7 +48,7 @@ This skill should be the default commit workflow unless the user explicitly requ
 Preferred (clean and low noise):
 
 ```bash
-git -C <repo> commit -F - <<'MSG'
+git -C <repo> commit --trailer 'Assisted-by: OpenAI Codex' -F - <<'MSG'
 feat(scope): concise summary
 
 - Area A:
@@ -62,7 +62,7 @@ MSG
 Alternative when needed:
 
 ```bash
-git -C <repo> commit -m "feat(scope): concise summary" -m "- Area: detail\n- Tests: detail"
+git -C <repo> commit --trailer 'Assisted-by: OpenAI Codex' -m "feat(scope): concise summary" -m "- Area: detail\n- Tests: detail"
 ```
 
 ## Grouping guidance

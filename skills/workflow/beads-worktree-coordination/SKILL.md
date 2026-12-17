@@ -12,7 +12,7 @@ Use one shared Beads workspace as the coordination plane and one isolated Git br
 1. Read the active user, repository, and orchestrator instructions.
 2. Run `bd prime` before implementation when a Beads workspace resolves.
 3. Preserve unrelated dirty or untracked files.
-4. Follow the active Git and remote-sync policy. Do not infer authority to commit, push, pull, migrate, force, or delete.
+4. Follow the **Git and decisions** section of `~/.codex/AGENTS.md` for task branches, attribution, publication, merge cards and cleanup. A task PR and its Bead suffice for independent work. Use shared coordination only for actual overlap.
 5. Use Beads for durable task tracking. Do not create a Markdown TODO list as a parallel source of truth.
 
 If Beads is not initialized, do not run `bd init` merely because this skill triggered. Initialize only when the user or repository workflow authorizes it.
@@ -108,8 +108,7 @@ Store the task contract in Beads before fan-out. It must define outcome, accepta
 
 Use `$git-manage-worktrees` for physical worktree operations. Required conventions:
 
-- Place worktrees under `REPO/.worktrees/` only.
-- Ensure the repository `.gitignore` contains `.worktrees/`.
+- Use the runtime’s managed worktree path when specified. Otherwise use ignored `REPO/.worktrees/` paths.
 - Use `git -C REPO ...` for Git operations.
 - Name branches and folders with the bead ID, for example `codex/BEAD-ID-slug` and `.worktrees/BEAD-ID-slug`.
 - Create from an explicit, current base revision.
@@ -118,7 +117,7 @@ Use `$git-manage-worktrees` for physical worktree operations. Required conventio
 Example:
 
 ```bash
-git -C REPO fetch --prune origin
+git -C REPO fetch origin
 git -C REPO worktree add -b "codex/BEAD-ID-slug" "REPO/.worktrees/BEAD-ID-slug" "origin/BASE"
 ```
 
@@ -144,13 +143,13 @@ Sibling worktrees see the same local Beads state immediately. Treat remote synch
 
 1. When authorized, pull once before fan-out while local writers are quiescent.
 2. Publish claims promptly when independent clones need to see them.
-3. Push dependency and handoff checkpoints as required by the collaboration cadence.
-4. At fan-in, quiesce tracker writers, create any required Dolt checkpoint, then push once.
+3. Apply the Git audit exception to mechanical records only. A Dolt push needs separate explicit approval.
+4. At fan-in, finish the local checkpoint when tracker writers are idle. Check the outgoing range and destination.
 
 Code and tracker sync are separate operations:
 
 ```bash
-git -C REPO push
+git -C REPO push origin HEAD:refs/heads/TASK_BRANCH
 bd -C REPO dolt push
 ```
 
@@ -173,7 +172,7 @@ Mark work ready for review according to repository convention, for example:
 bd -C REPO update BEAD-ID --add-label needs-review
 ```
 
-Do not close merely because a branch is committed. The integrator acquires the merge slot before rebasing, merging, or resolving shared conflicts:
+Ask James for the merge decision before substantive integration. Independent PRs need no coordinator or merge slot. For actual shared conflicts, the integrator can serialize resolution with a merge slot:
 
 ```bash
 bd -C REPO merge-slot acquire --holder "integrator/SESSION"
@@ -205,7 +204,7 @@ Before every thread ends:
 2. Inspect the worktree's Git status and preserve all needed work.
 3. Record branch, commit or dirty state, tests, decisions, blockers, and next action in Beads.
 4. Close only if the delivery boundary is actually satisfied; otherwise leave the issue open or in progress with a resumable handoff.
-5. Follow the active commit, code-push, Dolt-sync, and cleanup authority.
+5. Follow the global merge and destructive-action rules before integration or cleanup.
 6. Report changed files, validation, Beads status, and any authorized action that remains undone.
 
 Ending a Codex thread does not complete its bead. Closing a bead does not remove or preserve its worktree automatically.

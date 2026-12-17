@@ -41,7 +41,7 @@ Handoff requirements:
 
 Authority:
   Commit: <allowed or not allowed>
-  Code push: <allowed or not allowed>
+  Git: <task branch, PR base and merge review under ~/.codex/AGENTS.md>
   Dolt pull/push: <allowed or coordinator-only>
   Close bead: <worker or integrator>
 ```
@@ -79,7 +79,7 @@ Coordination:
   - Do not pull tracker state remotely from a sibling worktree.
 
 Authority:
-  <explicit commit, push, sync, close, and cleanup authority>
+  <checkpoint scope, branch and PR, merge decision, Dolt sync, close and cleanup authority>
 
 Return:
   <required handoff contract>
