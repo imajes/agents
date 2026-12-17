@@ -37,7 +37,7 @@ COMMIT
 
 ### Attribution
 
-Use one trailer block per agent-created commit, including audit commits. Preserve it through integration.
+End every agent-created commit, including audit commits, with one trailer block. Leave one blank line before it. Use the exact keys and order shown above. Put each `X-…: value` on its own unwrapped line with one space after the colon. Keep values single-line. Omit unavailable optional fields without leaving blank lines. Preserve the block through integration.
 
 - **X-Assisted-by** — Use the contributing agent’s assigned name or runtime path, the model ID and the reasoning effort for the current turn. Keep each value in its own labeled pair of square brackets. Use `unknown` for unavailable values. Never substitute a generic role or a configured default.
 - **X-Project** — Use the Codex project label for the files being committed. Match the repository’s main working directory to the most specific project root, even when working in a linked worktree. Prefer a dedicated project over a broader workspace that includes the same root.
