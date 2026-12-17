@@ -29,7 +29,8 @@ fix(catalog): keep paused services out of the release set
 
 X-Assisted-by: OpenAI Codex [agent=/root] [model=gpt-6.3-astra] [effort=persistent]
 X-Project: Home library
-X-Task: Honor service holds — codex://threads/00000000-0000-7000-8000-000000000001
+X-Originator: Media operations
+X-Task: Honor service holds — 18fc72de
 X-Bead: library-holds
 COMMIT
 ```
@@ -39,11 +40,12 @@ COMMIT
 Use one trailer block per agent-created commit, including audit commits. Preserve it through integration.
 
 - **X-Assisted-by** — Use the contributing agent’s assigned name or runtime path, the model ID and the reasoning effort for the current turn. Keep each value in its own labeled pair of square brackets. Use `unknown` for unavailable values. Never substitute a generic role or a configured default.
-- **X-Project** — Match the active thread’s project ID to its Codex project label. Use that label across repositories. Omit the trailer when the thread has no associated project.
-- **X-Task** — Use the actual thread title and `codex://threads/` followed by the full thread ID. For public history, use the last eight characters as a short reference and keep the full link in the Bead. Keep private titles and project labels out of public history.
+- **X-Project** — Use the Codex project label for the files being committed. Match the repository’s main working directory to the most specific project root, even when working in a linked worktree. Prefer a dedicated project over a broader workspace that includes the same root.
+- **X-Originator** — Use the Codex project label of the thread that initiated the work. Carry it across repositories and delegated steps. Omit a project field if its label cannot be established.
+- **X-Task** — Use the actual thread title and the last eight hexadecimal characters of its ID in every repository. Check the suffix once per thread. If it collides, extend it to the left until unique. Keep the full thread link in the Bead.
 - **X-Bead** — Use the owning issue ID for the change. A single thread can work across several repositories and trackers.
 
-Read the current thread metadata once and reuse it while it remains current. Refresh it after a handoff or a model, effort or project change.
+Reuse verified thread metadata. Refresh the target when changing repositories and the agent details after a handoff or model change.
 
 Check the resulting commit and `git status` before handoff. Finish with all task changes committed and account for any unrelated work left in place.
 
