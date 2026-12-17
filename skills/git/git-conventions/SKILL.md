@@ -30,19 +30,19 @@ fix(catalog): keep paused services out of the release set
 X-Assisted-by: OpenAI Codex [agent=/root] [model=gpt-6.3-astra] [effort=persistent]
 X-Project: Home library
 X-Originator: Media operations
-X-Task: Honor service holds — 18fc72de
+X-Task: Honor service holds — codex://18fc72de
 X-Bead: library-holds
 COMMIT
 ```
 
 ### Attribution
 
-End every agent-created commit, including audit commits, with one trailer block. Leave one blank line before it. Use the exact keys and order shown above. Put each `X-…: value` on its own unwrapped line with one space after the colon. Keep values single-line. Omit unavailable optional fields without leaving blank lines. Preserve the block through integration.
+End every agent-created commit, including audit commits, with the trailer block shown above. Omit unavailable optional fields. Preserve the block through integration.
 
 - **X-Assisted-by** — Use the contributing agent’s assigned name or runtime path, the model ID and the reasoning effort for the current turn. Keep each value in its own labeled pair of square brackets. Use `unknown` for unavailable values. Never substitute a generic role or a configured default.
 - **X-Project** — Use the Codex project label for the files being committed. Match the repository’s main working directory to the most specific project root, even when working in a linked worktree. Prefer a dedicated project over a broader workspace that includes the same root.
 - **X-Originator** — Use the Codex project label of the thread that initiated the work. Carry it across repositories and delegated steps. Omit a project field if its label cannot be established.
-- **X-Task** — Use the actual thread title and the last eight hexadecimal characters of its ID in every repository. Check the suffix once per thread. If it collides, extend it to the left until unique. Keep the full thread link in the Bead.
+- **X-Task** — Follow the thread title with `codex://` and the last eight hexadecimal characters of the thread ID. Extend the suffix to the left if needed for uniqueness. Keep the full link in the Bead.
 - **X-Bead** — Use the owning issue ID for the change. A single thread can work across several repositories and trackers.
 
 Reuse verified thread metadata. Refresh the target when changing repositories and the agent details after a handoff or model change.
