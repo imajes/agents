@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "0c582f2d73735a24ab1160f15d8375bfe558994c7943caae50e560db864721b6"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "stethoscope",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/stethoscope.svg",
+      "sha256": "c081215e46541399bd87cbf7260ea3ce8eb5d8e9d2537237dad118693c7bcb26"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

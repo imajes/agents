@@ -1,14 +1,13 @@
 ---
 name: playwright-automate-browser
-description: Use when the task requires automating a real browser from the terminal
-  (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging)
-  via `playwright-cli` or the bundled wrapper script.
+description: Use standalone Playwright CLI only when IAB and other suitable tools cannot complete browser work and a fresh, isolated browser session is needed.
 ---
 
 # Playwright CLI Skill
 
-Drive a real browser from the terminal using `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
-Treat this skill as CLI-first automation. Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
+Use the Codex in-app browser (IAB) first for browser work, including automation. It has the appropriate authentication, cookies, logs, and permissions. Use this skill only when IAB and other suitable tools cannot finish the task. Start a new named Playwright session with its default in-memory profile. Ask James before attaching to an existing browser or using an existing profile. Close the session you started when done.
+
+Use the bundled wrapper for this fallback. Run it from the project and thread's working directory so its logs and artifacts are created there. Use `@playwright/test` when the user asks for test files.
 
 ## Prerequisite check (required)
 
@@ -36,7 +35,9 @@ Once `npx` is present, proceed with the wrapper script. A global install of `pla
 
 ```bash
 export AGENTS_SKILLS_HOME="${AGENTS_SKILLS_HOME:-$HOME/.agents/skills}"
-export PWCLI="$AGENTS_SKILLS_HOME/browser/playwright-automate-browser/scripts/playwright_cli.sh"
+export PWCLI="${AGENTS_SKILLS_HOME}/browser/playwright-automate-browser/scripts/playwright_cli.sh"
+session_id=$(uuidgen | tr '[:upper:]' '[:lower:]')
+export PLAYWRIGHT_CLI_SESSION="codex-fallback-${session_id}"
 ```
 
 Curated skills in this tree live under `${AGENTS_SKILLS_HOME}` (default: `~/.agents/skills`).
@@ -52,6 +53,7 @@ Use the wrapper script:
 "$PWCLI" type "Playwright"
 "$PWCLI" press Enter
 "$PWCLI" screenshot
+"$PWCLI" close
 ```
 
 If the user prefers a global install, this is also valid:
@@ -67,7 +69,7 @@ playwright-cli --help
 2. Snapshot to get stable element refs.
 3. Interact using refs from the latest snapshot.
 4. Re-snapshot after navigation or significant DOM changes.
-5. Capture artifacts (screenshot, pdf, traces) when useful.
+5. Capture needed artifacts in the project and thread's working directory, then close the session.
 
 Minimal loop:
 
@@ -144,5 +146,5 @@ Open only what you need:
 - Prefer explicit commands over `eval` and `run-code` unless needed.
 - When you do not have a fresh snapshot, use placeholder refs like `eX` and say why; do not bypass refs with `run-code`.
 - Use `--headed` when a visual check will help.
-- When capturing artifacts in this repo, use `output/playwright/` and avoid introducing new top-level artifact folders.
+- Keep the new browser profile in memory. If the task needs authentication unavailable there, return to IAB when possible or ask for help signing into the fresh session.
 - Default to CLI commands and workflows, not Playwright test specs.

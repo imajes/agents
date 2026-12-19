@@ -6,6 +6,10 @@ Codex resolves this catalog from the marketplace root `/Users/james`. Every loca
 
 Mail Operations is installed as `mail-operations@imajes`. Its catalog entry points to `./Projects/sys-related/mail-operations/plugins/mail-operations`, the generated package in the maintained private repository. Run package validation in that repository before refreshing an installation. The installed cache is managed by Codex and must not become the authoring source.
 
+[Homelab Deployments](homelab-deployments/plugin.json) is installed as `homelab-deployments@imajes`. Start a lab project with `$homelab-deployments:homelab-start`. The [orchestrator](homelab-deployments/skills/homelab-start/SKILL.md) selects from eleven specialist skills and locates the lab checkout even when invoked from an application repository. The checkout owns deployment rules, verification and approval records. Enabling the plugin gives agents guidance only.
+
+Test the package from `~/.agents` with `python3 tests/test_homelab_deployments.py` using Python with PyYAML. Set `HOMELAB_CHECKOUT` when the Docker repository lives outside `~/Projects/homelab/docker.foxes.mn`. The integration test needs that checkout.
+
 Use the supported CLI to inspect or install from this catalog:
 
 ```zsh

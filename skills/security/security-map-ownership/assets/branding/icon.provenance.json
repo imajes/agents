@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "09daf43e1a262e40bc85ea23849c184c2e10fbd13b23d3e1aafb34ba4872ad9c"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "users-gear",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/users-gear.svg",
+      "sha256": "4427dea7f609c3ccc0a921e3d32bdf9877c6f8c6a524f725b5016481fd4cdf43"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

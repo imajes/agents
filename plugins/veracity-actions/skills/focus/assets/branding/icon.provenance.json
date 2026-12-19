@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "e6a8928756e817670bec3985104d203323b95d593bf2ca21020721207bff8073"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "bullseye",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/bullseye.svg",
+      "sha256": "62575a8cd93725175f7d947bbef8984a2ad0bb09121a2d8aa18b82ea3f601fc5"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

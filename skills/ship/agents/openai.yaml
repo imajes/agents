@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship"
+  short_description: "Route release and deployment work"
+  default_prompt: "Use $ship to prepare a deployment checklist for this change."

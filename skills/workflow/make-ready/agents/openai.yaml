@@ -1,0 +1,6 @@
+interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
+  display_name: "Make Ready"
+  short_description: "Prepare a project folder for Git and shared Beads"
+  default_prompt: "Use $make-ready to prepare this folder for Git and Beads."

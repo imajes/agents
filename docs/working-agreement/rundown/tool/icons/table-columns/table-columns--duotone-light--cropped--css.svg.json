@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "icon": "table-columns",
+  "family": "duotone",
+  "weight": "light",
+  "format": "svg",
+  "mode": "css",
+  "canvas": "cropped",
+  "path": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/table-columns/table-columns--duotone-light--cropped--css.svg",
+  "manifest": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/table-columns/table-columns--duotone-light--cropped--css.svg.json",
+  "width": 28.0,
+  "height": 32,
+  "view_box": [
+    0.0,
+    0.0,
+    448.0,
+    512.0
+  ],
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondary_opacity": "source"
+  },
+  "source": {
+    "distribution": "Font Awesome Pro Plus",
+    "version": "7.3.1",
+    "asset": "desktop/svgs/duotone-light/table-columns.svg",
+    "sha256": "0b60ff3150d97c7a7284211da564c928ed2d086e1ffeed634fd2543d34c779ed"
+  },
+  "output_sha256": "4fb835a9cb37b74514941fcad0d90088eb2847ba154877106fb277c3b12bf665",
+  "license": "/Users/james/.agents/docs/working-agreement/rundown/tool/icons/table-columns/FONT_AWESOME_LICENSE.txt",
+  "dependencies": [
+    "Inline SVG: CSS variables may be set by the host."
+  ]
+}

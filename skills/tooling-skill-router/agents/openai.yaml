@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: Tooling Skill Router
   short_description: Route tasks to the right local tooling skill
   default_prompt: Use $tooling-route-skills to choose primary/secondary skills with

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab service catalog"
+  short_description: "Resolve service ownership, groups and placement"

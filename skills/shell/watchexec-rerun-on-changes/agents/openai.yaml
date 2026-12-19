@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: Rerun on File Changes
   short_description: Run auto-restart loops for tests and linters
   default_prompt: Use $watchexec-rerun-on-changes to set up a scoped continuous rerun

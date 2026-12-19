@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "792976802d316d4861784128a5a5ea310213ea694516bbbdb59b62f9d6e298bb"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "terminal",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/terminal.svg",
+      "sha256": "f1cd74fa3e4c5e5bff51b41a2651d7f8ac6ec0d6f7a461763c8d3eb5de1e56dd"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

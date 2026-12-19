@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "b4cd69d009233fd534c2988c64db0929db60a9e8da276512dd71a5323674c588"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "arrows-rotate",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/arrows-rotate.svg",
+      "sha256": "6126d8105f6a4f9777b0857083450601cc3414b8a6b4da2764e472c5dfa02ca7"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

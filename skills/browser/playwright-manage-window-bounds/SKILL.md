@@ -3,29 +3,20 @@ name: playwright-manage-window-bounds
 description: Set and restore real Chrome window bounds in headed Playwright sessions
   via CDP rather than emulated viewport resizing. Use for responsive breakpoint checks,
   reproducing user-resized browser issues, and returning sessions to manually resizable
-  windows after scripted tests.
+  windows after scripted tests when IAB and other suitable tools cannot complete them.
 ---
 
 # Playwright Window Bounds
 
 ## Overview
 
-Use this skill to resize the actual Chrome window through DevTools Protocol (`Browser.setWindowBounds`) while keeping a headed Playwright session.
-Prefer this over Playwright viewport emulation when you need behavior that matches manual browser resizing.
+Use the Codex in-app browser (IAB) first for responsive checks. When IAB and other suitable tools cannot complete a required real-window test, start a fresh, isolated headed Playwright session. Resize its actual Chrome window through DevTools Protocol (`Browser.setWindowBounds`) when you need behavior that matches manual resizing.
 
 ## Prerequisites
 
-- Use a named Playwright CLI session.
+- Use the fresh named session created by the [standalone Playwright fallback](../playwright-automate-browser/SKILL.md#skill-path-set-once).
 - Keep the browser headed (`--headed`).
 - Use `run-code` with a function expression: `async (page) => { ... }`.
-
-Set once in shell:
-
-```bash
-export AGENTS_SKILLS_HOME="${AGENTS_SKILLS_HOME:-$HOME/.agents/skills}"
-export PWCLI="$AGENTS_SKILLS_HOME/browser/playwright-automate-browser/scripts/playwright_cli.sh"
-export PLAYWRIGHT_CLI_SESSION="smokeclouds-bridge"
-```
 
 ## Quick Start
 
@@ -79,7 +70,7 @@ If a user needs manual resizing, always return to a normal window-driven session
 
 If viewport emulation was previously forced, reopen with `viewport: null`.
 
-`/tmp/playwright-browser-windowed.json`:
+Create `playwright-browser-windowed.json` in the project and thread's working directory:
 
 ```json
 {
@@ -99,7 +90,7 @@ Reopen command:
 
 ```bash
 "$PWCLI" --session "$PLAYWRIGHT_CLI_SESSION" close
-"$PWCLI" --session "$PLAYWRIGHT_CLI_SESSION" open "http://localhost:4321/" --headed --config /tmp/playwright-browser-windowed.json
+"$PWCLI" --session "$PLAYWRIGHT_CLI_SESSION" open "http://localhost:4321/" --headed --config ./playwright-browser-windowed.json
 ```
 
 ## Troubleshooting

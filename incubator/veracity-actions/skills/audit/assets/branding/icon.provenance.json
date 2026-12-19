@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "6356a95a34a1c63d83d4d56fc96dd8911ae28332be5899a502d72a49b2a1d858"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "clipboard-check",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/clipboard-check.svg",
+      "sha256": "46a521c4309dace1b12d919d0e5a53f0dfe21ecb9c61ebbb1bd6fe1987c38ce0"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

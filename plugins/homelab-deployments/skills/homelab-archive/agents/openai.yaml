@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab archive"
+  short_description: "Retire and recover lab service definitions"

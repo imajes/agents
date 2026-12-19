@@ -40,9 +40,9 @@ Handoff requirements:
   - follow-up bead IDs
 
 Authority:
-  Commit: <allowed or not allowed>
+  Local commits: <owned paths and checkpoint scope>
   Git: <task branch, PR base and merge review under $git-conventions>
-  Dolt pull/push: <allowed or coordinator-only>
+  Dolt sync: <coordinator and any exact approved push>
   Close bead: <worker or integrator>
 ```
 
@@ -93,7 +93,7 @@ The dispatch message must state that other agents may be editing the shared repo
 Ready for integration
 
 Branch: <branch>
-Head: <full commit ID or uncommitted>
+Head: <full local checkpoint commit ID>
 Base used: <full commit ID>
 
 Changed paths:

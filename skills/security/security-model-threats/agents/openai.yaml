@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: Model Security Threats
   short_description: Repo-grounded threat modeling and abuse-path analysis
   default_prompt: Create a repository-grounded threat model for this codebase with

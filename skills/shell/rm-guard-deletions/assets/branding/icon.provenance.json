@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "928c7c22f163b2c5c23949136a56f5ecb172270f8356162d6638dce035a1b898"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "trash-can-slash",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/trash-can-slash.svg",
+      "sha256": "03d000ad826b1b909af0b06eb5e66b1b83cbb326210b5d5a456d4ce77ead358d"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

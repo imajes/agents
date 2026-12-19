@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
   display_name: "Design Print Kits"
   short_description: "Design readable cards, checklists, and print packs"
   default_prompt: "Use $design-print-kits to turn my content into a readable, polished print kit."

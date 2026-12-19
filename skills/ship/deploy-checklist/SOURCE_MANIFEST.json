@@ -1,0 +1,13 @@
+{
+  "upstream": {
+    "repository": "https://github.com/anthropics/knowledge-work-plugins",
+    "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+    "path": "engineering/skills/deploy-checklist/SKILL.md",
+    "git_blob": "91171a09d0a88742d49601794791abbe2c917b25",
+    "bundle_version": "1.2.0",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "license_git_blob": "f53c679acba79cbb292961fd9fb9e87ca20eab22"
+  },
+  "adaptation": "Replaced Claude-specific invocation and connector placeholders with Codex routing, scoped homelab deployment evidence, and the owning Beads workflow."
+}

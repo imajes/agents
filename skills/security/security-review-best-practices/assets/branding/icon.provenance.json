@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "af9148bc8d9700932a875197a539858e5b02a9405784b2154883c0b81b9b5fa9"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "shield-check",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/shield-check.svg",
+      "sha256": "7292a5ab1d11b0c0b31a1fbdfa8b4c51317c4ba203543f77f7e1ce5b9f6546ad"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

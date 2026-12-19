@@ -76,7 +76,7 @@ Never assume a spawned agent has a separate checkout. In shared-filesystem agent
 
 Record:
 
-- branch and head commit, or state clearly that changes are uncommitted;
+- branch and head commit covering the worker’s changes;
 - exact changed paths;
 - tests and results;
 - acceptance-criteria status;

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab Komodo release"
+  short_description: "Review a manual release or targeted restart"

@@ -3,6 +3,10 @@ set positional-arguments
 default:
     @just --list
 
+# Check Git mappings, tracked links, marketplace sources and local Codex registrations.
+doctor section="all":
+    @python3 -B scripts/doctor.py "$1"
+
 # Show each active product skill and its source directory.
 skills:
     @python3 scripts/product_skills.py list

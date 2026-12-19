@@ -1,0 +1,26 @@
+{
+  "family": "Font Awesome Classic Thin",
+  "license": "FONT_AWESOME_LICENSE.txt",
+  "files": {
+    "classic-thin-plugin-skills-large.png": {
+      "sha256": "14d9f81cc29a3ed5565ce79d7a7fa97154c81c5dbce18301e721170fa0ed3fcb",
+      "dimensions_px": [
+        3600,
+        6339
+      ]
+    },
+    "classic-thin-plugin-skills-large.svg": {
+      "sha256": "31e986d1e3cb15aed7e521c0cc2c131309acbe0c451fd18c0c2adfab7010cd6e"
+    },
+    "classic-thin-personal-skills-large.png": {
+      "sha256": "e370913842cf6c86dc52938611ba4607ae24ad19db7eb2c7018bbf0153479b94",
+      "dimensions_px": [
+        3600,
+        5547
+      ]
+    },
+    "classic-thin-personal-skills-large.svg": {
+      "sha256": "91b3e1816906b40efe5f6b7cd43780fc2667eb020ca4daa93fdb07153270c568"
+    }
+  }
+}

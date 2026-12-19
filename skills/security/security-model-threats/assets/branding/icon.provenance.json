@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "73ec3d6a384067c1d59e8c96194c4b3b88c698b8fdf522eea83019e3a97bd298"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "shield-exclamation",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/shield-exclamation.svg",
+      "sha256": "b8d63d6e9e0aafd58be1eedba96ff57792a3848d207e4885491619b8723d077d"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

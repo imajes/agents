@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rundown · Working agreement</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="identity"><span class="logo">@@BOARD@@</span><div><div class="product">Rundown</div><div class="byline">Working agreement</div></div></div>
+  <nav aria-label="Review views" id="views"></nav>
+  <div class="controls"><button class="quiet icon" id="undo" title="Undo the last change" aria-label="Undo">↶</button><button class="quiet icon" id="redo" title="Redo" aria-label="Redo">↷</button><button class="soft" id="files">Save &amp; load</button><button class="quiet icon help" id="help" aria-label="How the board works" title="How the board works">?</button></div>
+</header>
+<div id="conflict" class="conflict" hidden></div>
+<main id="workspace" class="workspace">
+  <section class="canvas" aria-label="Arrangement">
+    <div class="boardhead">
+      <div class="eyebrow"><span class="dot"></span> Discussion draft <span class="divider">/</span> <span id="stats"></span></div>
+      <div class="titles"><h1 id="heading">First conversation</h1><button class="quiet read" id="read">Read in order <span aria-hidden="true">↗</span></button></div>
+      <p id="lead"></p>
+      <div class="toolbar">
+        <button class="search" data-act="library"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12.3 12.3 5 5"/></svg><span id="browse">Find cards</span><kbd>/</kbd></button>
+        <button class="quiet btn" data-act="addgroup">＋ Section</button>
+        <button class="quiet btn" data-act="sections" id="outline">Sections</button>
+        <div class="spacer"></div><button class="quiet icon" id="left" aria-label="Previous sections">←</button><button class="quiet icon" id="right" aria-label="Next sections">→</button>
+      </div>
+    </div>
+    <div id="lanes" aria-label="Sections in review order"></div>
+    <div class="foot"><span id="status" role="status"></span><span>Drag to arrange <b>·</b> Select to inspect</span><button class="text" id="reset">Restore this view</button></div>
+    <noscript><p>Open <a href="orders/table.md">the nine starting cards</a> or the <a href="card-index.md">Markdown index</a>. The board needs JavaScript for moving cards.</p></noscript>
+  </section>
+  <aside id="inspector" aria-label="Card details">
+    <div class="asidehead"><span class="eyebrow">Card details</span><div class="spacer"></div><button class="quiet icon" data-act="previous" id="previous" aria-label="Previously viewed card" title="Previously viewed card">↩</button><button class="quiet icon" data-act="close-card" aria-label="Close card details" title="Close card details">×</button></div>
+    <div id="cardheading"></div>
+    <div id="detailtabs" aria-label="Card information"><button data-panel="review">Review</button><button data-panel="trace">@@TRACE@@ <span>Connections</span></button><button data-panel="notes">Notes<span id="note-dot"></span></button></div>
+    <div id="details"></div>
+    <div id="cardactions"></div>
+  </aside>
+</main>
+<dialog id="dialog" aria-labelledby="dlg-title"><div class="modal-head"><h2 id="dlg-title"></h2><button class="quiet icon" id="close-dialog" aria-label="Close dialog">×</button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="font-license">@@OFL@@</template>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

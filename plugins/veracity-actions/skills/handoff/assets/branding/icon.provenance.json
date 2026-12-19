@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "07813e8e09a4c717ec48a4fa8e30411ca36313d47c1313f092e968e6f5cfb812"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "people-arrows",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/people-arrows.svg",
+      "sha256": "9d5cfc05eecc318698c9c78067f4ae049cac540304b90a4eb608121beb84118b"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

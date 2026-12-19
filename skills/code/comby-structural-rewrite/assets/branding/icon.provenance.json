@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "cd9b7799c64c2ff42a24a7caf9a875f5cc87137fb5db7716c5c3d8442f512315"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "brackets-curly",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/brackets-curly.svg",
+      "sha256": "11432fe08910e6bd18c1f0fccb43377d5d7940ff537afcbe2860c2b3620b1c00"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

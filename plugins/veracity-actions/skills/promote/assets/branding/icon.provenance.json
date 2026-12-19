@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "84ac8b0a45483e77159ea0441011da923ef375fe93c3d82483870898ee517c5c"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "folder-plus",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/folder-plus.svg",
+      "sha256": "401ba94d0a96328cedaaeb8f486d113f2ede6a1d2b57c945c5ec36327d86f5ba"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Working goal"
+  short_description: "Set scope, handle changes and verify completion"
+  default_prompt: "Use $working-goal to establish what done means for this work."

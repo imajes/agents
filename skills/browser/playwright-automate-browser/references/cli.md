@@ -1,5 +1,7 @@
 # Playwright CLI Reference
 
+Use these commands within the [fresh fallback session](../SKILL.md#skill-path-set-once) when IAB and other suitable tools cannot complete the task.
+
 Use the wrapper script unless the CLI is already installed globally:
 
 ```bash

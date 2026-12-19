@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "e108d2e24805c190ea28b56d72cd3e4afd507b5b95959c0df4d1060a84cf9598"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "route",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/route.svg",
+      "sha256": "f70bd7b2f2ad9bfe0cd5efc835722782122ba5a62d1c0e81477e9f6f3596c79d"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

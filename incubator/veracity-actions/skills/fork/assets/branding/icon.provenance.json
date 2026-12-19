@@ -1,0 +1,26 @@
+{
+  "embedded_assets": {
+    "icon.svg": "a4286e6b2d76119bedf7b00213b4b3992a8391de11befeeafed2038db8c918d8"
+  },
+  "size_px": [
+    192,
+    192
+  ],
+  "glyph": {
+    "icon": "code-fork",
+    "family": "classic",
+    "weight": "thin",
+    "source": {
+      "distribution": "Font Awesome Pro Plus",
+      "version": "7.3.1",
+      "asset": "desktop/svgs/thin/code-fork.svg",
+      "sha256": "044046b4c4162cb45b8e325fe72d99075743453b6635eaa0da79c02903593552"
+    }
+  },
+  "monochrome_colors": {
+    "light": "#39414B",
+    "dark": "#DEE3EA",
+    "fallback": "#7A808A"
+  },
+  "license": "FONT_AWESOME_LICENSE.txt"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal skill lifecycle"
+  short_description: "Incubate, qualify and promote personal skills"
+  default_prompt: "Use $personal-skill-lifecycle to qualify this personal skill for installation."

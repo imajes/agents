@@ -1,0 +1,1 @@
+../../skills/workflow/beads-guide/hooks/session_start.py

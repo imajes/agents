@@ -20,6 +20,12 @@ Some parts define how agents should behave. Some parts teach agents how to perfo
 
 The throughline is simple: if a pattern is useful enough to keep using with agents, it probably belongs here.
 
+## Checking the installation
+
+Run `just doctor` with Python 3.11 or later to check this checkout and its local Codex installation. For a focused check, run `just doctor submodules`, `just doctor links`, `just doctor marketplace` or `just doctor registrations`.
+
+The command reads the Git index, the local checkouts, and the configuration and plugin cache in `$CODEX_HOME` (default `~/.codex`). It runs offline. Pin reachability uses locally cached remote-tracking refs. An error produces exit status 1. A clean run or a run with warnings only returns 0.
+
 ## Repository Map
 
 ### `skills/`
@@ -38,6 +44,10 @@ These range from general tooling support to domain-specific workflows, including
 - team and ticket workflow helpers
 
 Most skill directories include a `SKILL.md` entrypoint plus any supporting scripts, references, assets, or agent metadata needed to make the skill practical.
+
+For ambiguous requests, the [product router](skills/workflow/product-route-skills/SKILL.md) selects a discovery, prioritization, or requirements workflow. The [design router](skills/workflow/design-route-skills/SKILL.md) selects a workflow for the requested artifact. Both discovery links resolve to the maintained skill files in [routers/](routers/). The [tooling router](skills/tooling-skill-router/SKILL.md) handles engineering tool selection.
+
+The [Ship router](skills/ship/SKILL.md) covers release and deployment work. Its [Deploy Checklist](skills/ship/deploy-checklist/SKILL.md) uses the owning repository's runbook and Beads tracker to prepare or verify a rollout.
 
 #### Managing product skills
 
@@ -64,7 +74,7 @@ initialize or prime Beads without silently changing established repositories.
 
 Local plugins and marketplace metadata.
 
-Right now this includes a local marketplace definition in `plugins/marketplace.json` and the `codex-deltas` plugin source under `plugins/codex-deltas/`. That plugin is a concrete example of the kind of work this repository is meant to support: packaging a real agent workflow into a reusable local plugin with skills, scripts, docs, and release surfaces.
+The personal marketplace is defined in `plugins/marketplace.json`. Plugins can start here and move into their own project when they need an independent development and release cycle. The `codex-deltas` entry pins a versioned package under `~/Projects/ai/codex-deltas/dist/codex-deltas/`. Run `just package` in the standalone checkout to build that release directory.
 
 ### `operating-contract/`
 

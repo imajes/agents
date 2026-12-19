@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|fork|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I /Users/james/.agents/hooks/beads-context/session_start.py",
+            "statusMessage": "Resolving Beads project context",
+            "timeout": 35
+          }
+        ]
+      }
+    ]
+  }
+}

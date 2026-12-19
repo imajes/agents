@@ -17,6 +17,10 @@
     "com.openai": {
       "interface": {
         "displayName": "Veracity Actions \u00b7 Skeleton",
+        "composerIcon": "./assets/branding/icon.svg",
+        "composerIconDark": "./assets/branding/icon-dark.svg",
+        "logo": "./assets/branding/icon.svg",
+        "logoDark": "./assets/branding/icon-dark.svg",
         "shortDescription": "Review explicit action skills before implementation.",
         "longDescription": "A reviewable skeleton of sixteen explicitly invoked skills for attention, continuity, evidence, decisions, artifacts, and diagnostics. Selecting a stub shows its intended surface. This version performs no persistence or operational workflow and installs no hooks or MCP server.",
         "developerName": "@imajes",

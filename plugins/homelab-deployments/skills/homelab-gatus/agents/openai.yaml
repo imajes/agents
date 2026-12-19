@@ -1,0 +1,3 @@
+interface:
+  display_name: "Homelab Gatus"
+  short_description: "Map native and routed health checks to groups"
