@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Like Me · Essays"
+  short_description: "Apply James’s voice to articles and long posts"
+  default_prompt: "Use $write-like-me-essays to revise this essay in my voice and show me the draft."
