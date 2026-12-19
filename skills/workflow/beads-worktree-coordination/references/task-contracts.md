@@ -41,7 +41,7 @@ Handoff requirements:
 
 Authority:
   Local commits: <owned paths and checkpoint scope>
-  Push: <exact source revision, remote and destination explicitly approved by James, if any>
+  Git: <task branch, PR base and merge review under $git-conventions>
   Dolt sync: <coordinator and any exact approved push>
   Close bead: <worker or integrator>
 ```
@@ -79,7 +79,7 @@ Coordination:
   - Do not pull tracker state remotely from a sibling worktree.
 
 Authority:
-  <checkpoint scope, exact push/rewrite approvals, sync, close and cleanup authority>
+  <checkpoint scope, branch and PR, merge decision, Dolt sync, close and cleanup authority>
 
 Return:
   <required handoff contract>

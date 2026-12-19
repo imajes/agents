@@ -1,0 +1,6 @@
+interface:
+  icon_small: "./assets/branding/icon.svg"
+  icon_large: "./assets/branding/icon.svg"
+  display_name: "Git Conventions"
+  short_description: "Branches, signed commits, PRs and merge decisions"
+  default_prompt: "Use $git-conventions to prepare a signed commit and open the task PR for review."

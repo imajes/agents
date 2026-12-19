@@ -1,71 +1,30 @@
 ---
 name: git-manage-worktrees
-description: Standardize Git worktree operations for parallel coding tasks. Use when
-  creating, managing, or cleaning up worktrees, especially in multi-agent workflows.
-  Enforce repo-local `.worktrees/` usage (not `/tmp`), ensure `.worktrees/` is listed
-  in repository `.gitignore` when that directory exists, and run all Git commands
-  as `git -C REPO_PATH ...`.
+description: Create, inspect or retire linked Git worktrees in James’s repositories. Use for physical worktree operations, including concurrent branches, repository-local paths and safe cleanup.
 ---
 
-# Git Worktree Guardrails
+# Manage Git worktrees
 
-## Overview
-Use this skill to run parallel work safely with Git worktrees while keeping traceability and avoiding sandbox/path issues.
+Use [`$git-conventions`](../git-conventions/SKILL.md) for branch selection, publication and integration. Use [`$beads-worktree-coordination`](../../workflow/beads-worktree-coordination/SKILL.md) for shared ownership and overlapping work.
 
-## Beads Coordination Boundary
-If `bd where` resolves or the task mentions Beads, issue claims, dependencies, Dolt sync, agent handoffs, or merge slots, also load `$beads-worktree-coordination`. This skill owns physical Git worktree mechanics; the Beads skill owns durable task state, path ownership, writer concurrency, synchronization, handoff, and integration serialization.
+## Create
 
-## Required Rules
-1. Create worktrees under `<repo>/.worktrees/` only.
-2. Do not create worktrees in `/tmp` or `/private/tmp`.
-3. Use `git -C <repo>` command style for all Git operations.
-4. When `<repo>/.worktrees/` exists, ensure `.gitignore` contains `.worktrees/`.
-5. Keep one work effort per worktree branch.
+1. Check the intended repository, base and existing worktrees. Preserve pending work. If the branch already has a worktree, identify its owner before proceeding.
+2. Create worktrees under `<repo>/.worktrees/`. Ensure `.worktrees/` is covered by the repository’s `.gitignore` before populating it. Do not change a global app preference or create a second working copy to compensate for a path mismatch.
+3. Use one named branch per independent effort. Match the worktree folder to the task. Record its exact path, branch and base in the Bead.
 
-## Quick Start
-```bash
-# 1) Ensure local worktree root
-mkdir -p <repo>/.worktrees
+From the verified repository root, with `task` set to the task slug and `base` to the intended start point, run the following commands.
 
-# 2) Ensure ignore rule exists once the folder exists
-if [ -d <repo>/.worktrees ] && ! rg -n '^\\.worktrees/$' <repo>/.gitignore >/dev/null; then
-  printf '\n.worktrees/\n' >> <repo>/.gitignore
-fi
-
-# 3) Create worktree from base branch
-git -C <repo> worktree add -b <branch-name> <repo>/.worktrees/<worktree-name> <base-branch>
-
-# 4) List active worktrees
-git -C <repo> worktree list
+```zsh
+git worktree list
+git worktree add -b "codex/$task" ".worktrees/$task" "$base"
+git -C ".worktrees/$task" status --short --branch
 ```
 
-## Workflow
-1. Determine repo root and base branch (`main` unless specified).
-2. Create `<repo>/.worktrees/` if missing.
-3. Add `.worktrees/` to `.gitignore` if missing and folder exists.
-4. Create one branch and one worktree per independent effort.
-5. Execute edits/tests inside each worktree path.
-6. Integrate changes back into the main worktree in clear, grouped steps.
-7. Remove temporary worktrees when integration is complete.
+Confirm the new root and branch before editing, particularly for a submodule with a shared `core.worktree` setting. If Git reports the wrong root, verify the linked Git directory and explicitly target the intended worktree for the operation. Do not change shared Git configuration to repair one task.
 
-## Naming Conventions
-- Branch: `<topic>-<scope>` (short and explicit).
-- Worktree folder: same as branch or task id.
-- Example:
-  - Branch: `fix-nav-a11y`
-  - Worktree: `<repo>/.worktrees/fix-nav-a11y`
+## Retire
 
-## Cleanup
-```bash
-# Remove a finished worktree
-git -C <repo> worktree remove <repo>/.worktrees/<worktree-name>
-
-# Optional: prune stale metadata
-git -C <repo> worktree prune
-```
-
-## Guardrails
-- Do not delete a worktree until required changes are integrated.
-- Do not run destructive Git commands by default.
-- If branch/worktree creation fails, diagnose ref/path conflicts before retrying.
-- If `.gitignore` is missing, create it before appending `.worktrees/`.
+- Check integration, unique history, stashes, ignored files and untracked work. Identify what still needs to be retained.
+- Present the exact targets and possible loss. Wait for explicit approval of the listed cleanup steps.
+- Remove only the approved clean working tree with `git worktree remove ".worktrees/$task"`. Branch deletion and pruning stale metadata are separate actions. Verify the result with `git worktree list`.

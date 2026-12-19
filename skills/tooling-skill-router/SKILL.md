@@ -37,7 +37,7 @@ Route tasks to the most specific curated tooling skill(s) with consistent preced
 - Ephemeral shared coordination state: use `$valkey-manage-ephemeral-state`.
 - Beads-backed multi-agent or parallel worktree coordination: use `$beads-worktree-coordination` first, plus `$git-manage-worktrees` for physical branch/worktree operations.
 - Multi-agent or parallel branch setup without Beads: use `$git-manage-worktrees`.
-- Commit creation (`commit this`, `make a commit`): use `$git-commit-conventionally`.
+- Git work, from choosing a branch through commit, publication, PR review and integration, starts with `$git-conventions`.
 
 ## Precedence rules for overlaps
 
@@ -58,7 +58,7 @@ Route tasks to the most specific curated tooling skill(s) with consistent preced
    - If `bd where` resolves or the task mentions Beads, claims, Dolt, dependencies, or tracker handoffs, run `beads-worktree-coordination` first and pair it with `git-manage-worktrees`.
    - Without Beads, use `git-manage-worktrees` by itself.
 6. Commit rule:
-   - Any explicit commit request defaults to `git-commit-conventionally`.
+   - Use `$git-conventions` before Git work. Add the specialist worktree or Beads guide only when needed.
 
 ## Composition patterns
 
@@ -69,7 +69,7 @@ Route tasks to the most specific curated tooling skill(s) with consistent preced
 - Large unfamiliar repo task: `$scc-codebase-survey` first, then route to task-specific skill.
 - Beads-backed multi-agent coding: `$beads-worktree-coordination` + `$git-manage-worktrees`, then task-specific edit/review skills.
 - Multi-agent coding without Beads: `$git-manage-worktrees`, then task-specific edit/review skills.
-- Finalizing work for version control: `$git-commit-conventionally` (after implementation/testing skills).
+- For a release PR, use `$git-conventions` for review and integration and the owning project guide for deployment.
 
 ## Routing boundary
 

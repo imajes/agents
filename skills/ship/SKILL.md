@@ -10,7 +10,7 @@ Route by the result James asks for. An explicit skill or provider choice takes p
 | Request | Route |
 | --- | --- |
 | Prepare, assess, or verify a rollout, including a homelab deployment | Read [Deploy Checklist](deploy-checklist/SKILL.md). Use the owning repository's deployment runbook for execution. |
-| Create a conventional commit | Use `$git-commit-conventionally`. |
+| Create a conventional commit | Use `$git-conventions`. |
 | Set up or coordinate a worktree | Use `$git-manage-worktrees`. For shared Beads worktrees, start with `$beads-worktree-coordination`. |
 | Explain a failing GitHub PR check | Use the available GitHub diagnostics tools. Use the deploy checklist only if the user is assessing a release or rollout. |
 
