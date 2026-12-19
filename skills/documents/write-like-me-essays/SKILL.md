@@ -1,11 +1,15 @@
 ---
 name: write-like-me-essays
-description: Apply James’s personal writing style alongside write-like-me when drafting or substantially revising his first-person essays, articles, or long social posts. Includes review of voice and structure. Skip ordinary chat replies, operational updates, other authors’ work, and copyedits limited to spelling or grammar.
+description: Apply James’s personal writing style alongside write-like-me when drafting or substantially revising his first-person essays, articles, or long social posts. Includes voice and structure review and the editorial design of his Field Notes series and its charts. Skip ordinary chat replies, operational updates, other authors’ work, and copyedits limited to spelling or grammar.
 ---
 
 # Essays in James’s voice
 
 Use the Writing Style plugin’s `write-like-me` for relevant examples when available. Give the current brief, James’s own edits and his chosen passages priority. A reference he supplies may already be enough. Distinguish his prose from suggestions he has yet to accept. When he asks to see a pass first, show only the requested scope in chat. Leave the draft, attachments and publication alone.
+
+## Field Notes
+
+For a Field Notes installment or its graphics, use the [series guide](references/field-notes.md). Make the comparison visually apparent before asking the reader to interpret the numbers. Let the same finding guide the TL;DR and the figure. Keep the series treatment specific to Field Notes.
 
 ## State, debate, relate
 
